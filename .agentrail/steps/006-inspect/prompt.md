@@ -1,0 +1,5 @@
+Saga 1 step 6: inspect, the saga's close (docs/plan.md, L9, L10, L11; docs/papers.md, Unterthiner et al.). libs/Inspect and experiment 01, test-first.
+- libs/Inspect: per-layer statistics of a member (mean, variance, quantiles, norms, of weights and biases), distances between members (L2, cosine, on the flat vector), and a functional distance (disagreement and output distance on a fixed probe set).
+- experiment 01 (Class: conceptual): predict a member's test accuracy from its weight statistics alone; ridge (la:s_olve or la:l_stsq) fit on train-zoo, chosen on validation-zoo, scored once on test-zoo; against predicting the mean and against the hyperparameters alone; what statistics matter. Its cost (L10) beside the cost of evaluating the member directly.
+- docs/report.md begun: the saga's results, each with its class; README Status; docs/plan.md's Saga 2 steps confirmed or changed from what Saga 1 found, ready for `agentrail init` of Saga 2 after archiving this one.
+Done when experiment 01's result on unseen networks is recorded with its baselines, and the saga is complete (`--done`).
