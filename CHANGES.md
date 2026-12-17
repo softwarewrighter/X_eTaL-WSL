@@ -10,6 +10,10 @@ Categories: `feat` new capability, `fix` a bug or wrong behavior,
 `design` a decision recorded, `plan` saga planning and reordering,
 `chore` agentrail bookkeeping (step complete, saga archive).
 
+## 2026-12-17
+
+- 13:37 `docs` docs/papers.md, the specification: twelve papers read at source (arXiv full text; Theta's blog, paper and repositories), every id verified against the arXiv API; what each claims, what we take with equation and algorithm numbers, twenty-three choices of ours (P1 to P23) where a paper leaves a gap, the saga and class each serves. The research conversation's claims checked: all confirmed but one corrected (Theta has an arXiv paper, 2612.25075); Theta's code and checkpoints are MIT, its paper CC BY-NC-SA; the survey cites neither TIES nor task arithmetic. Nothing in Sagas 1 to 4 changes (docs/plan.md, Sources).
+
 ## 2026-12-16
 
 - 19:33 `build` Saga 1 step 1, the scaffold: scripts adapted from X_eTaL-WSP (common, toolchain with the two pins, pin, libpath, xt, xtx, libs, experiments, new-*, run-*, regtest, test-*, doc-test, selftest, check-*) and new here: `scripts/par.sh` (L3: a job list on every core, one process a job, a result file a job) and `scripts/measure.sh` (L10: wall, CPU, peak memory, energy); templates, justfile, the gate. Pins (L5): XETAL_ML_COMMIT c59b738 (X_eTaL b43a534, which has Bits B34 and Byte T12) and EXTENSIONS_COMMIT 873deda (X_eTaL c8b09e7, which has neither): the disagreement recorded in docs/plan.md, the ask as E3 in docs/asks.md. The gate is green on the Arch machine (48 threads); the macOS run is the next session's first item.

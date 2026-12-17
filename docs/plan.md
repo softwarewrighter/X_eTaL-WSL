@@ -24,7 +24,13 @@ conversation, archival and NOT normative. Its claims about papers and
 their numbers (Theta's 76.3 / 60.4 / 67.4 percent, the survey's arXiv
 id, every link) are the conversation's, unverified: each paper is read
 at source (Saga 1 step 2) before anything is built on it, and the
-paper then governs. Its second half (a continuous-learning coding
+paper then governs. That reading happened 2026-12-16/17: `docs/papers.md`
+is the specification, every id verified against arXiv and every claim
+of the conversation marked there (all confirmed except one corrected:
+Theta has an arXiv paper, 2612.25075). Nothing in Sagas 1 to 4
+changed; the notes for later sagas (Theta's tokenization for Saga 6,
+P15 and P21; Saga 7's nowcaster starting with linear extrapolation,
+P20) are in `docs/papers.md`. Its second half (a continuous-learning coding
 model, inference gateway, experience store, X_eTaL-continual) is out
 of scope here; what this repository contributes to it is named under
 "Toward the larger goal" below.
