@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# The pinned xetal-x with the linalg extension (work/xetal-extensions/
+# extensions/linalg, through --ext; its facade, and the binding macro
+# Ffi with it, land on XETAL_PATH after this repository's and the
+# pinned libraries' own entries) and every library on XETAL_PATH
+# (scripts/libpath.sh, relative to the current directory). "xtx run
+# FILE" adds --seed 1 --ascii, as the tests run; any other command
+# passes through. The interpreter that answers is X_eTaL at the
+# extensions' pin, which may be older than bin/xetal's (docs/plan.md,
+# L5; docs/asks.md).
+#   scripts/xtx run prog.xtl
+#   scripts/xtx eval -e '"la:" u_se< "Linalg"
+# la:s_vdS 1 1 r_eshape 4.0'
+set -euo pipefail
+. "$(dirname "${BASH_SOURCE[0]}")/common.sh"
+xetalx="$root/target/xetal-x/release/xetal-x"
+[ -x "$xetalx" ] || { "$root/scripts/toolchain.sh" >/dev/null; }
+XETAL_PATH="$("$root/scripts/libpath.sh")"
+export XETAL_PATH
+ext="$root/work/xetal-extensions/extensions/linalg"
+if [ "${1:-}" = run ]; then shift; exec "$xetalx" --ext "$ext" run --seed 1 --ascii "$@"; fi
+exec "$xetalx" --ext "$ext" "$@"

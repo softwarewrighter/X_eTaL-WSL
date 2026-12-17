@@ -470,14 +470,15 @@ is fixed, never silenced with `#[allow]`.
 
 ## Useful Commands
 
-Once Saga 1 step 1 has made them:
-
 ```bash
 just                      # list the recipes
 just gate                 # the gate
 just xetal                # fetch and build the toolchain at the pins
 just eval "'+ r_/ 1 2 3"  # an expression, every library on XETAL_PATH
+just eval-x "'\"la:\" u_se< \"Linalg\"
+la:s_vdS 2 2 r_eshape 3.0 0.0 0.0 4.0'"  # with the linalg extension, through xetal-x
 just par JOBS             # run a job list on every core
+just measure DIR LABEL "CMD"  # what one command costs (L10)
 agentrail status          # current saga state
 agentrail next            # current step + context
 agentrail plan            # the saga plan

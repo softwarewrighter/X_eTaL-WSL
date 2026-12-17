@@ -89,7 +89,7 @@ or speed work is warranted. The answer this plan works to:
 | weight statistics, permutations, interpolation, task vectors, TIES, soups, Hungarian matching | X_eTaL libraries here (`libs/`) | write |
 | networks, training, optimizers, LoRA, attention | X_eTaL-ML at the pin | exists |
 | SVD, symmetric eigen, least squares, solves (shared bases, PCA of deltas, Gram matrices) | X_eTaL-extensions `linalg` (`la:`, nalgebra) | exists; replaces WSP's slow Jacobi (W5) |
-| quantized and packed weights, sign masks (TIES), bit-flip faults, content hashes | X_eTaL's Bits (B34) and Byte (T12, 2026-12-12/13) | exists at X_eTaL HEAD; pin must reach it |
+| quantized and packed weights, sign masks (TIES), bit-flip faults, content hashes | X_eTaL's Bits (B34) and Byte (T12, 2026-12-12/13) | exists at the ML pin's X_eTaL (b43a5346); the extensions' pin has yet to reach it (ask E3) |
 | zoo files: weights at scale, not text | X_eTaL-extensions' array files (XTLARR01, safetensors; its Saga 19) | planned there: ask |
 | a fast dense matrix product | X_eTaL Saga 22 (vector kernels, ask M16) and X_eTaL-extensions Saga 20 (`tensors`, `tn:`, matrixmultiply, resident arrays) | planned there: ask, measured here |
 | threads inside one process | `tensors` kernels using several cores (matrixmultiply's threading) | not planned: ask, only if Saga 5 measures the need |
@@ -121,6 +121,19 @@ and X_eTaL-libraries it pins), and `EXTENSIONS_COMMIT` (X_eTaL-extensions,
 for `xetal-x` and `linalg`). Step 1 checks the two agree on X_eTaL's
 commit, or records which wins and why. Moved only at a saga start or
 when an ask lands, in their own commit after the gate.
+
+Recorded at Saga 1 step 1 (2026-12-16): they disagree.
+`XETAL_ML_COMMIT` c59b738 pins X_eTaL b43a5346 (2026-12-12, "bits"),
+which has Bits (B34) and Byte (T12); `EXTENSIONS_COMMIT` 873dedaa
+pins X_eTaL c8b09e7a (2026-12-11), which has neither. X_eTaL-ML's
+pin wins: `bin/xetal` is built from it, so Bits and Byte are in the
+interpreter this repository's own libraries run under; `xetal-x` is
+the X_eTaL CLI at the extensions' pin with the native extensions
+behind it, so a program run through `scripts/xtx` speaks that earlier
+era of the language. The ask that reconciles them is E3 in
+`docs/asks.md` (extensions moves its pin to b43a5346 or later); until
+it lands, no program may use Bits or Byte together with `la:`, and
+none does.
 
 **L6. Reuse before writing; never edit a sibling.** Needs go in
 `docs/asks.md` with the workaround used meanwhile. X_eTaL-WSP's

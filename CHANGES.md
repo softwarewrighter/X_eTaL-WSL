@@ -10,6 +10,10 @@ Categories: `feat` new capability, `fix` a bug or wrong behavior,
 `design` a decision recorded, `plan` saga planning and reordering,
 `chore` agentrail bookkeeping (step complete, saga archive).
 
+## 2026-12-16
+
+- 19:33 `build` Saga 1 step 1, the scaffold: scripts adapted from X_eTaL-WSP (common, toolchain with the two pins, pin, libpath, xt, xtx, libs, experiments, new-*, run-*, regtest, test-*, doc-test, selftest, check-*) and new here: `scripts/par.sh` (L3: a job list on every core, one process a job, a result file a job) and `scripts/measure.sh` (L10: wall, CPU, peak memory, energy); templates, justfile, the gate. Pins (L5): XETAL_ML_COMMIT c59b738 (X_eTaL b43a534, which has Bits B34 and Byte T12) and EXTENSIONS_COMMIT 873deda (X_eTaL c8b09e7, which has neither): the disagreement recorded in docs/plan.md, the ask as E3 in docs/asks.md. The gate is green on the Arch machine (48 threads); the macOS run is the next session's first item.
+
 ## 2026-12-13
 
 - 17:08 `plan` docs/plan.md: weight-space learning on a many-core, no-GPU machine; decisions L1 to L13 (libraries, macros and extensions before any language change; parallel by processes; a native tier only after measurement and the user's yes); nine sagas; agentrail saga 1 (foundations), six steps. README, CLAUDE.md (AGENTS.md its symlink), LICENSE, COPYRIGHT, docs/asks.md, docs/research.pdf and its text.

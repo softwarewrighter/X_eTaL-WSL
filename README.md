@@ -54,12 +54,12 @@ How this fits with the repositories it builds on:
 
 ## Status
 
-**Planned; nothing built yet.** The plan is
+**Saga 1 (foundations) under way; the scaffold is built.** The plan is
 [`docs/plan.md`](docs/plan.md).
 
 | Part | What | State |
 | ---- | ---- | ----- |
-| foundations | toolchain, model zoo, weight statistics | next |
+| foundations | toolchain, parallel jobs, measurement, model zoo, weight statistics | under way |
 | alignment | symmetry, matching, interpolation | planned |
 | merging | task arithmetic, soups, TIES | planned |
 | sharing | shared bases over specialists' deltas | planned |
@@ -68,11 +68,28 @@ How this fits with the repositories it builds on:
 
 ## Build
 
-Requirements (planned with Saga 1 step 1): git, bash,
-[Rust](https://rustup.rs/), [`just`](https://github.com/casey/just),
-[`reg-rs`](https://github.com/softwarewrighter/reg-rs) and
-`sw-markdown-checker`; on Arch Linux also the `time` package. The
-X_eTaL toolchain is fetched at pinned commits into `work/`.
+Requirements: git, [Rust](https://rustup.rs/),
+[`just`](https://github.com/casey/just), and for the tests
+[`reg-rs`](https://github.com/sw-cli-tools/reg-rs) and
+[`sw-markdown-checker`](https://github.com/sw-vibe-coding/sw-markdown-checker)
+(both built with `cargo install --locked --path .` from their
+repositories); on Arch Linux also the `time` package (GNU time, for
+`scripts/measure.sh`). Everything else is fetched at a pinned commit:
+X_eTaL-ML at the commit in `XETAL_ML_COMMIT`, the X_eTaL and
+X_eTaL-libraries commits it pins, and X_eTaL-extensions at the commit
+in `EXTENSIONS_COMMIT`, into `work/` (from the sibling checkouts next
+to this one when there are any, else from GitHub). The gate is green
+on Arch Linux; the macOS run is the next session's first item.
+
+```bash
+just                      # list the recipes
+just xetal                # fetch the pinned repositories and build xetal and xetal-x (bin/)
+just eval "'+ r_/ 1 2 3"  # 6: an expression, every library on the search path
+just eval-x "'\"la:\" u_se< \"Linalg\"
+la:s_vdS 2 2 r_eshape 3.0 0.0 0.0 4.0'"  # 4.0 3.0: with the linalg extension
+just par jobs.txt         # run a job list on every core
+just gate                 # every check
+```
 
 ## Links
 

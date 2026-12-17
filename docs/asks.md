@@ -17,6 +17,7 @@ L1, ... for X_eTaL-libraries; E1, ... for X_eTaL-extensions.
 | X1 | not yet taken; to be measured (Saga 1 step 3) | speed | X_eTaL Saga 22 (vector kernels; its ask M16): a kernel for `'+ '* i_nner` on Float matrices; this repository adds its numbers (training a zoo member) to the existing ask, not a new one | every training loop (Saga 1 step 5 on) | small networks, one process a core (plan L3) |
 | E1 | not yet taken; to be measured | speed | X_eTaL-extensions Saga 20 (`tensors`): its kernels, and later a threaded matrix product, for training a weight autoencoder | Saga 6 | Saga 5 decides with the user (plan L4) |
 | E2 | not yet taken | feature | X_eTaL-extensions Saga 19's array files (XTLARR01, safetensors) readable from X_eTaL, for zoos past what text weights allow | Saga 5 | committed zoos kept small; large ones uncommitted text in `work/zoo/` |
+| E3 | not yet taken | pin | X_eTaL-extensions moves `XETAL_COMMIT` to b43a5346 (2026-12-12, "bits") or later, so `xetal-x` -- the X_eTaL CLI at its pin -- has Bits (B34) and Byte (T12) as `bin/xetal` does; then one program can use them with `la:` | TIES sign masks and packed weights beside `la:` (Saga 3 on) | programs run under `scripts/xtx` avoid Bits and Byte; nothing yet needs both (plan L5) |
 
 ## Offers
 
