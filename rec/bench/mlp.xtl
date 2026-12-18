@@ -1,0 +1,74 @@
+#!/usr/bin/env xetal
+## One small MLP trained with X_eTaL-ML's Optim (docs/plan.md, "The
+## speed budget"): 2 inputs, two tanh layers of 20, softmax over 2
+## classes, 522 weights (in the (i+1) x o arrays NN's d_ense keeps);
+## 1,000 points of a quadrant (XOR) task drawn by seeded Philox;
+## EPOCHS full-batch Adam steps (lr 0.01). Prints the multiply-adds
+## it ran, the final loss, the accuracy, then every trained weight in
+## full -- the determinism record (docs/plan.md, L12): the same seed
+## gives the same bytes here, and the macOS run must match them.
+## Run from the repository root:
+##   scripts/xt run rec/bench/mlp.xtl EPOCHS
+
+"nn:" u_se< "NN"
+"act:" u_se< "Activations"
+"op:" u_se< "Optim"
+"in:" u_se< "Init"
+"r:" u_se< "Random"
+
+epochs := f_loor f_irst n_umbers d_isclose f_irst []ARGS
+n := 1000
+seed := 7
+h := 20
+
+### The task: quadrant (XOR) points, the class by the product's sign
+ids := o_\ (4 c_at (2 * n)) r_eshape (o_ffsets (2 * n)) c_at ((2 * n) r_eshape 0) c_at ((4 * n) r_eshape 0)
+p := (2.0 * seed r:s_amples ids) - 1.0
+X := o_\ ((2 c_at n) r_eshape p)
+x1 := r_avel 1 t_ake_2 X
+x2 := r_avel -1 t_ake_2 X
+lab := 1 + ((x1 * x2) > 0.0)
+Y := 2 nn:o_neHot lab
+
+### The starting weights, seeded (Init's Xavier, one layer an index)
+W1 := (seed, 1) in:x_avier (2, h)
+W2 := (seed, 2) in:x_avier (h, h)
+W3 := (seed, 3) in:x_avier (h, 2)
+z1 := (3 c_at h) r_eshape 0.0
+z2 := ((h + 1) c_at h) r_eshape 0.0
+z3 := ((h + 1) c_at 2) r_eshape 0.0
+
+### One epoch: forward, cross-entropy, backward (the backprop demo's
+### expressions), Adam on each weight array. The state is the step
+### count and every array.
+u:o_nes := { x -> x c_at_2 ((t_ally x) c_at 1) r_eshape 1.0 }
+u:s_tep := { s ->
+  (t, W1, m1, v1, W2, m2, v2, W3, m3, v3) := s
+  H1 := act:t_anh X nn:d_ense W1
+  H2 := act:t_anh H1 nn:d_ense W2
+  P := nn:s_oftmax H2 nn:d_ense W3
+  D3 := (P - Y) / f_loat n
+  G3 := (o_\ u:o_nes H2) '+ '* i_nner D3
+  D2 := (D3 '+ '* i_nner o_\ -1 d_rop W3) * 1.0 - H2 * H2
+  G2 := (o_\ u:o_nes H1) '+ '* i_nner D2
+  D1 := (D2 '+ '* i_nner o_\ -1 d_rop W2) * 1.0 - H1 * H1
+  G1 := (o_\ u:o_nes X) '+ '* i_nner D1
+  (W1a, m1a, v1a) := (0.01, t) op:a_dam (W1, m1, v1, G1)
+  (W2a, m2a, v2a) := (0.01, t) op:a_dam (W2, m2, v2, G2)
+  (W3a, m3a, v3a) := (0.01, t) op:a_dam (W3, m3, v3, G3)
+  (t + 1, W1a, m1a, v1a, W2a, m2a, v2a, W3a, m3a, v3a)
+}
+
+result := epochs 'u:s_tep p_ower (1, W1, z1, z1, W2, z2, z2, W3, z3, z3)
+(_, W1f, _, _, W2f, _, _, W3f, _, _) := result
+
+### The report: the multiply-adds, the loss, the accuracy, the weights
+H1 := act:t_anh X nn:d_ense W1f
+H2 := act:t_anh H1 nn:d_ense W2f
+P := nn:s_oftmax H2 nn:d_ense W3f
+epochs * n * (((2 * h) + (h * h) + (h * 2)) + (((h + 1) * 2) + (2 * h) + ((h + 1) * h) + (h * h) + (3 * h)))
+Y nn:c_rossEntropy P
+'+ r_/ (nn:a_rgmax P) = lab
+W1f
+W2f
+W3f

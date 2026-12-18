@@ -1,0 +1,2 @@
+label	command	exit	wall_s	cpu_s	peak_rss_bytes	energy_j
+bits	scripts/xt run rec/bench/bits.xtl 32000 10	0	0.600	0.590	9678848	unavailable

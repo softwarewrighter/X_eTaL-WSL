@@ -1,0 +1,2 @@
+label	command	exit	wall_s	cpu_s	peak_rss_bytes	energy_j
+jacobi-512	timeout 600 scripts/xt run rec/bench/jacobi.xtl 512	124	600.010	597.060	95051776	unavailable

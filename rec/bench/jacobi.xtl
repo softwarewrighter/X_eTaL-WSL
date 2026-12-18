@@ -1,0 +1,13 @@
+#!/usr/bin/env xetal
+## Matrix's cyclic Jacobi eigendecomposition (mx:e_igenvectors) at N by
+## N, on a deterministic symmetric matrix: the largest eigenvalue, then
+## the off-diagonal norm it stopped at. Run from the repository root:
+##   scripts/xt run rec/bench/jacobi.xtl N
+
+"mx:" u_se< "Matrix"
+
+n := f_loor f_irst n_umbers d_isclose f_irst []ARGS
+a := (n c_at n) r_eshape f_loat r_ange n * n
+s := (a + o_\ a) / (2.0 * f_loat n)
+
+f_irst mx:e_igenvalues s

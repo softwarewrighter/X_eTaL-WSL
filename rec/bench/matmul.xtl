@@ -1,0 +1,18 @@
+#!/usr/bin/env xetal
+## The matrix product, '+ '* i_nner (docs/plan.md, "The speed budget"):
+## M by K times K by N, REPS times, on a deterministic pair. Prints the
+## checksum (the summed products, so every rep counts), then the
+## multiply-adds it ran. Run from the repository root:
+##   scripts/xt run rec/bench/matmul.xtl M K N REPS
+
+n1 := f_loor f_irst n_umbers d_isclose f_irst []ARGS
+n2 := f_loor f_irst n_umbers d_isclose f_irst 1 d_rop []ARGS
+n3 := f_loor f_irst n_umbers d_isclose f_irst 2 d_rop []ARGS
+reps := f_loor f_irst n_umbers d_isclose f_irst 3 d_rop []ARGS
+
+a := (n1 c_at n2) r_eshape f_loat r_ange n1 * n2
+b := 1000.0 + (n2 c_at n3) r_eshape f_loat r_ange n2 * n3
+
+u:c_sum := { i -> '+ r_/ r_avel (a '+ '* i_nner b) }
+'+ r_/ 'u:c_sum e_ach f_loat r_ange reps
+reps * n1 * n2 * n3

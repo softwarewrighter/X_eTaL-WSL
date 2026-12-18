@@ -119,6 +119,10 @@ par jobs="jobs.txt" j="":
 measure dir label command:
     @scripts/measure.sh "$1" "$2" -- "$3"
 
+# The speed budget, measured (rec/bench/<host>/; about 25 min; BENCH_FORCE=1 reruns)
+bench:
+    scripts/bench.sh
+
 # The templates and the scripts that use them, checked together
 selftest:
     scripts/selftest.sh

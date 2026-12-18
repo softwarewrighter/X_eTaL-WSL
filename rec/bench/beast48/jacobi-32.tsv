@@ -1,0 +1,2 @@
+label	command	exit	wall_s	cpu_s	peak_rss_bytes	energy_j
+jacobi-32	scripts/xt run rec/bench/jacobi.xtl 32	0	71.320	71.090	7913472	unavailable

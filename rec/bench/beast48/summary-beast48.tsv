@@ -1,0 +1,13 @@
+host	label	command	exit	wall_s	cpu_s	peak_rss_bytes	energy_j
+beast48	matmul-zoo-1000x2x20	scripts/xt run rec/bench/matmul.xtl 1000 2 20 500	0	7.060	7.040	8073216	unavailable
+beast48	matmul-zoo-1000x20x20	scripts/xt run rec/bench/matmul.xtl 1000 20 20 20	0	2.370	2.360	8978432	unavailable
+beast48	matmul-zoo-1000x20x2	scripts/xt run rec/bench/matmul.xtl 1000 20 2 500	0	5.930	5.910	8097792	unavailable
+beast48	matmul-64	scripts/xt run rec/bench/matmul.xtl 64 64 64 200	0	14.950	14.900	6991872	unavailable
+beast48	matmul-256	scripts/xt run rec/bench/matmul.xtl 256 256 256 5	0	23.380	23.300	17076224	unavailable
+beast48	matmul-1024	scripts/xt run rec/bench/matmul.xtl 1024 1024 1024 1	0	354.160	352.970	148660224	unavailable
+beast48	linalg-eig-16	scripts/xtx run rec/bench/linalg.xtl 16	0	0.090	0.080	9494528	unavailable
+beast48	linalg-eig-32	scripts/xtx run rec/bench/linalg.xtl 32	0	0.100	0.080	9875456	unavailable
+beast48	linalg-eig-128	scripts/xtx run rec/bench/linalg.xtl 128	0	0.150	0.130	18817024	unavailable
+beast48	linalg-eig-512	scripts/xtx run rec/bench/linalg.xtl 512	0	1.480	1.470	185819136	unavailable
+beast48	jacobi-16	scripts/xt run rec/bench/jacobi.xtl 16	0	2.480	2.470	7348224	unavailable
+beast48	jacobi-32	scripts/xt run rec/bench/jacobi.xtl 32	0	71.320	71.090	7913472	unavailable

@@ -1,0 +1,2 @@
+label	command	exit	wall_s	cpu_s	peak_rss_bytes	energy_j
+matmul-1024	scripts/xt run rec/bench/matmul.xtl 1024 1024 1024 1	0	354.160	352.970	148660224	unavailable

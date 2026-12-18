@@ -1,0 +1,2 @@
+label	command	exit	wall_s	cpu_s	peak_rss_bytes	energy_j
+matmul-zoo-1000x20x2	scripts/xt run rec/bench/matmul.xtl 1000 20 2 500	0	5.930	5.910	8097792	unavailable

@@ -1,0 +1,2 @@
+label	command	exit	wall_s	cpu_s	peak_rss_bytes	energy_j
+cross-16	scripts/xtx run rec/bench/cross.xtl 16	0	2.380	2.360	9793536	unavailable

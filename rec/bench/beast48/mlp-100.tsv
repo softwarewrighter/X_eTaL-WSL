@@ -1,0 +1,2 @@
+label	command	exit	wall_s	cpu_s	peak_rss_bytes	energy_j
+mlp-100	scripts/xt run rec/bench/mlp.xtl 100	0	42.320	42.170	11988992	unavailable

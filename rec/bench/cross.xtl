@@ -1,0 +1,16 @@
+#!/usr/bin/env xetal
+## linalg against Matrix's Jacobi on the same deterministic symmetric
+## matrix: the eigenvalues' largest absolute difference, both in
+## descending order (la:e_ig is ascending, so reversed with r_ev). Run
+## at small N only (Jacobi is the slow one):
+##   scripts/xtx run rec/bench/cross.xtl N
+
+"la:" u_se< "Linalg"
+"mx:" u_se< "Matrix"
+
+n := f_loor f_irst n_umbers d_isclose f_irst []ARGS
+a := (n c_at n) r_eshape f_loat r_ange n * n
+s := (a + o_\ a) / (2.0 * f_loat n)
+
+vals := la:e_ig s
+'m_ax r_/ r_avel a_bs ((mx:e_igenvalues s) - r_ev vals)

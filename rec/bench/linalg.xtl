@@ -1,0 +1,17 @@
+#!/usr/bin/env xetal
+## linalg's eigendecomposition and SVD through xetal-x (la:e_ig,
+## la:s_vdS) at N by N, on the same deterministic symmetric matrix
+## jacobi.xtl uses: the largest eigenvalue (la:e_ig is ascending, so
+## the last), then the SVD's largest singular value. Run from the
+## repository root:
+##   scripts/xtx run rec/bench/linalg.xtl N
+
+"la:" u_se< "Linalg"
+
+n := f_loor f_irst n_umbers d_isclose f_irst []ARGS
+a := (n c_at n) r_eshape f_loat r_ange n * n
+s := (a + o_\ a) / (2.0 * f_loat n)
+
+vals := la:e_ig s
+-1 t_ake vals
+f_irst la:s_vdS s

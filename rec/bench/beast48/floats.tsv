@@ -1,0 +1,2 @@
+label	command	exit	wall_s	cpu_s	peak_rss_bytes	energy_j
+floats	scripts/xt run rec/bench/floats.xtl	0	0.060	0.060	7147520	unavailable

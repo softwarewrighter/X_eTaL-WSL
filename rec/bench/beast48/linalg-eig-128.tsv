@@ -1,0 +1,2 @@
+label	command	exit	wall_s	cpu_s	peak_rss_bytes	energy_j
+linalg-eig-128	scripts/xtx run rec/bench/linalg.xtl 128	0	0.150	0.130	18817024	unavailable

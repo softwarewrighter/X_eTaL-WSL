@@ -1,0 +1,2 @@
+label	command	exit	wall_s	cpu_s	peak_rss_bytes	energy_j
+par-j48	scripts/par.sh -j 48 /data2/github/softwarewrighter/X_eTaL-WSL/rec/bench/beast48/jobs-par.txt	1	4.740	207.430	9347072	unavailable

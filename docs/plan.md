@@ -56,21 +56,38 @@ that machine is good at, and so what this plan leans on:
   (merge coefficients, basis coefficients) are done by evaluating many
   candidates side by side.
 
-## The speed budget (measured in Saga 1 step 3, estimated here)
+## The speed budget (measured, Saga 1 step 3)
 
-X_eTaL's matrix product runs at about 85 to 166 ns a multiply-add
-(X_eTaL-WSP W5, X_eTaL-RET ask X1, X_eTaL's ask M16), elementwise
-arithmetic at 28 to 50 ns an item. Estimated, to be measured:
+Measured on the Arch machine (beast48: 2 x Xeon E5-2680 v3, 24 cores,
+48 threads, 251 GB RAM; X_eTaL b43a5346, xetal-x 873deda) at
+repository commits 33d3272..ded6e99, 2026-12-17. The records are
+`rec/bench/` (programs, logs, the summary; `just bench` reruns): the
+matrix product `'+ '* i_nner` runs at **280 to 350 ns a multiply-add**
+here (flat across shapes; 1024-square costs 141 MB), the MLP below at
+293. The macOS half is the first thing its next run measures against
+`rec/bench/beast48/` (bit equality, L12).
 
-| Job | Multiply-adds | One core | 64 cores |
-| --- | ------------- | -------- | -------- |
-| train a 500-weight MLP, 1,000 examples, 100 epochs (forward + backward, about 3x) | 1.5e8 | about 15 s | - |
-| a zoo of 2,000 such models | 3e11 | about 8 h | about 8 min |
-| align one pair (Hungarian on 32 units) and a 21-point interpolation | about 1e7 | about 1 s | - |
-| a Mini-Theta autoencoder of 1M weights, 1 epoch over 2,000 models | about 1e13 | over 10 days | needs native kernels |
+| Job | Multiply-adds | One core (measured) | 48 threads (measured) |
+| --- | ------------- | ------------------- | ---------------------- |
+| train a 500-weight MLP, 1,000 examples, 100 epochs (522 weights in truth: 2-20-20-2, full-batch Adam) | 1.44e8 | 42.3 s (11 MB) | - |
+| a zoo of 2,000 such models | 2.9e11 | 23.5 h | 74 min at -j 48 (19.1x; 57 min at -j 24, the physical cores' sweet spot) |
+| align one pair (Hungarian on 32 units) and a 21-point interpolation | about 1e7 | about 3 s (at the measured rate) | - |
+| eigendecompose and SVD a 512-square symmetric matrix through `la:` | - | 1.48 s | - |
+| the same by Matrix's cyclic Jacobi | - | 128-square: over 600 s (unfinished); 512-square: over 600 s | - |
+| a Mini-Theta autoencoder of 1M weights, 1 epoch over 2,000 models | about 1e13 | 33 days at the measured rate | needs native kernels (E1) |
 
-So Sagas 1 to 4 fit interpreted X_eTaL with process parallelism, and
-learned representations (Saga 6) do not without native kernels (L4).
+Bits (B34): about 470 ns a word an operation (xor, and, or, shift
+over 32,000-word arrays). linalg removes X_eTaL-WSP's W5 limit
+outright: the 512-square row above (its eigenvalues match Jacobi to
+8e-13 where Jacobi finishes). par.sh scales linearly to 16 processes,
+reaches 16.5x at the 24 physical cores and 19.1x at 48 threads: a
+job's 8 MB makes memory no constraint, and the bend is
+hyper-threading, not bandwidth. Elementwise arithmetic (28 to 50 ns
+an item on other machines) is not measured here; the MLP row is what
+the sagas stand on. So Sagas 1 to 4 fit interpreted X_eTaL with
+process parallelism, and learned representations (Saga 6) do not
+without native kernels (L4). The zoo of 2,000 the plan names stands:
+about an hour offline, regenerable from its manifest.
 
 ## Decisions
 
@@ -95,7 +112,7 @@ or speed work is warranted. The answer this plan works to:
 | weight statistics, permutations, interpolation, task vectors, TIES, soups, Hungarian matching | X_eTaL libraries here (`libs/`) | write |
 | networks, training, optimizers, LoRA, attention | X_eTaL-ML at the pin | exists |
 | SVD, symmetric eigen, least squares, solves (shared bases, PCA of deltas, Gram matrices) | X_eTaL-extensions `linalg` (`la:`, nalgebra) | exists; replaces WSP's slow Jacobi (W5) |
-| quantized and packed weights, sign masks (TIES), bit-flip faults, content hashes | X_eTaL's Bits (B34) and Byte (T12, 2026-12-12/13) | exists at the ML pin's X_eTaL (b43a5346); the extensions' pin has yet to reach it (ask E3) |
+| quantized and packed weights, sign masks (TIES), bit-flip faults, content hashes | X_eTaL's Bits (B34) and Byte (T12, 2026-12-12/13) | Bits exists at the ML pin (b43a5346); Byte (T12) and the file byte I/O (RX1) land just past it, so a pin move brings them; the extensions' pin has neither (ask E3) |
 | zoo files: weights at scale, not text | X_eTaL-extensions' array files (XTLARR01, safetensors; its Saga 19) | planned there: ask |
 | a fast dense matrix product | X_eTaL Saga 22 (vector kernels, ask M16) and X_eTaL-extensions Saga 20 (`tensors`, `tn:`, matrixmultiply, resident arrays) | planned there: ask, measured here |
 | threads inside one process | `tensors` kernels using several cores (matrixmultiply's threading) | not planned: ask, only if Saga 5 measures the need |
@@ -130,16 +147,18 @@ when an ask lands, in their own commit after the gate.
 
 Recorded at Saga 1 step 1 (2026-12-16): they disagree.
 `XETAL_ML_COMMIT` c59b738 pins X_eTaL b43a5346 (2026-12-12, "bits"),
-which has Bits (B34) and Byte (T12); `EXTENSIONS_COMMIT` 873dedaa
-pins X_eTaL c8b09e7a (2026-12-11), which has neither. X_eTaL-ML's
-pin wins: `bin/xetal` is built from it, so Bits and Byte are in the
-interpreter this repository's own libraries run under; `xetal-x` is
+which has Bits (B34, on Int); `EXTENSIONS_COMMIT` 873dedaa
+pins X_eTaL c8b09e7a (2026-12-11), which has neither. Measured at
+step 3 (2026-12-17): Byte (T12) is not at either pin either -- it
+lands in X_eTaL's steps 279-280, after b43a5346 -- so the file byte
+I/O (RX1) and Byte arrays wait for a pin move. X_eTaL-ML's pin
+wins: `bin/xetal` is built from it, so Bits is in the interpreter
+this repository's own libraries run under; `xetal-x` is
 the X_eTaL CLI at the extensions' pin with the native extensions
 behind it, so a program run through `scripts/xtx` speaks that earlier
 era of the language. The ask that reconciles them is E3 in
 `docs/asks.md` (extensions moves its pin to b43a5346 or later); until
-it lands, no program may use Bits or Byte together with `la:`, and
-none does.
+it lands, no program may use Bits together with `la:`, and none does.
 
 **L6. Reuse before writing; never edit a sibling.** Needs go in
 `docs/asks.md` with the workaround used meanwhile. X_eTaL-WSP's

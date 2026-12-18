@@ -1,0 +1,21 @@
+#!/usr/bin/env xetal
+## Bits (B34) and Byte (T12) on this pin of X_eTaL: WORDS 64-bit words,
+## REPS repetitions of xor, and, or and shift, the checksums printed
+## (so every repetition counts). Run from the repository root:
+##   scripts/xt run rec/bench/bits.xtl WORDS REPS
+
+n := f_loor f_irst n_umbers d_isclose f_irst []ARGS
+reps := f_loor f_irst n_umbers d_isclose f_irst 1 d_rop []ARGS
+
+w1 := r_ange n
+w2 := n * 1000 + r_ange n
+
+u:x_or := { j -> '+ r_/ w1 b_itXor w2 }
+u:a_nd := { j -> '+ r_/ w1 b_itAnd w2 }
+u:o_r := { j -> '+ r_/ w1 b_itOr w2 }
+u:s_hift := { j -> '+ r_/ ((j m_od 4) s_hiftLeft w1) }
+'+ r_/ 'u:x_or e_ach r_ange reps
+'+ r_/ 'u:a_nd e_ach r_ange reps
+'+ r_/ 'u:o_r e_ach r_ange reps
+'+ r_/ 'u:s_hift e_ach r_ange reps
+4 * reps * n

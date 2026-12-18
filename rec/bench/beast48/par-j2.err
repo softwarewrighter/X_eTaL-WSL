@@ -1,0 +1,96 @@
+FAIL: j002.txt (scripts/xt run rec/bench/matmul.xtl 128 128 128 3 > /data2/github/softwarewrighter/X_eTaL-WSL/rec/bench/beast48/par-scratch/j002.txt) produced no result
+FAIL: j001.txt (scripts/xt run rec/bench/matmul.xtl 128 128 128 3 > /data2/github/softwarewrighter/X_eTaL-WSL/rec/bench/beast48/par-scratch/j001.txt) produced no result
+FAIL: j003.txt (scripts/xt run rec/bench/matmul.xtl 128 128 128 3 > /data2/github/softwarewrighter/X_eTaL-WSL/rec/bench/beast48/par-scratch/j003.txt) produced no result
+FAIL: j004.txt (scripts/xt run rec/bench/matmul.xtl 128 128 128 3 > /data2/github/softwarewrighter/X_eTaL-WSL/rec/bench/beast48/par-scratch/j004.txt) produced no result
+FAIL: j005.txt (scripts/xt run rec/bench/matmul.xtl 128 128 128 3 > /data2/github/softwarewrighter/X_eTaL-WSL/rec/bench/beast48/par-scratch/j005.txt) produced no result
+FAIL: j006.txt (scripts/xt run rec/bench/matmul.xtl 128 128 128 3 > /data2/github/softwarewrighter/X_eTaL-WSL/rec/bench/beast48/par-scratch/j006.txt) produced no result
+FAIL: j007.txt (scripts/xt run rec/bench/matmul.xtl 128 128 128 3 > /data2/github/softwarewrighter/X_eTaL-WSL/rec/bench/beast48/par-scratch/j007.txt) produced no result
+FAIL: j008.txt (scripts/xt run rec/bench/matmul.xtl 128 128 128 3 > /data2/github/softwarewrighter/X_eTaL-WSL/rec/bench/beast48/par-scratch/j008.txt) produced no result
+FAIL: j009.txt (scripts/xt run rec/bench/matmul.xtl 128 128 128 3 > /data2/github/softwarewrighter/X_eTaL-WSL/rec/bench/beast48/par-scratch/j009.txt) produced no result
+FAIL: j010.txt (scripts/xt run rec/bench/matmul.xtl 128 128 128 3 > /data2/github/softwarewrighter/X_eTaL-WSL/rec/bench/beast48/par-scratch/j010.txt) produced no result
+FAIL: j011.txt (scripts/xt run rec/bench/matmul.xtl 128 128 128 3 > /data2/github/softwarewrighter/X_eTaL-WSL/rec/bench/beast48/par-scratch/j011.txt) produced no result
+FAIL: j012.txt (scripts/xt run rec/bench/matmul.xtl 128 128 128 3 > /data2/github/softwarewrighter/X_eTaL-WSL/rec/bench/beast48/par-scratch/j012.txt) produced no result
+FAIL: j013.txt (scripts/xt run rec/bench/matmul.xtl 128 128 128 3 > /data2/github/softwarewrighter/X_eTaL-WSL/rec/bench/beast48/par-scratch/j013.txt) produced no result
+FAIL: j014.txt (scripts/xt run rec/bench/matmul.xtl 128 128 128 3 > /data2/github/softwarewrighter/X_eTaL-WSL/rec/bench/beast48/par-scratch/j014.txt) produced no result
+FAIL: j015.txt (scripts/xt run rec/bench/matmul.xtl 128 128 128 3 > /data2/github/softwarewrighter/X_eTaL-WSL/rec/bench/beast48/par-scratch/j015.txt) produced no result
+FAIL: j016.txt (scripts/xt run rec/bench/matmul.xtl 128 128 128 3 > /data2/github/softwarewrighter/X_eTaL-WSL/rec/bench/beast48/par-scratch/j016.txt) produced no result
+FAIL: j017.txt (scripts/xt run rec/bench/matmul.xtl 128 128 128 3 > /data2/github/softwarewrighter/X_eTaL-WSL/rec/bench/beast48/par-scratch/j017.txt) produced no result
+FAIL: j018.txt (scripts/xt run rec/bench/matmul.xtl 128 128 128 3 > /data2/github/softwarewrighter/X_eTaL-WSL/rec/bench/beast48/par-scratch/j018.txt) produced no result
+FAIL: j019.txt (scripts/xt run rec/bench/matmul.xtl 128 128 128 3 > /data2/github/softwarewrighter/X_eTaL-WSL/rec/bench/beast48/par-scratch/j019.txt) produced no result
+FAIL: j020.txt (scripts/xt run rec/bench/matmul.xtl 128 128 128 3 > /data2/github/softwarewrighter/X_eTaL-WSL/rec/bench/beast48/par-scratch/j020.txt) produced no result
+FAIL: j021.txt (scripts/xt run rec/bench/matmul.xtl 128 128 128 3 > /data2/github/softwarewrighter/X_eTaL-WSL/rec/bench/beast48/par-scratch/j021.txt) produced no result
+FAIL: j022.txt (scripts/xt run rec/bench/matmul.xtl 128 128 128 3 > /data2/github/softwarewrighter/X_eTaL-WSL/rec/bench/beast48/par-scratch/j022.txt) produced no result
+FAIL: j023.txt (scripts/xt run rec/bench/matmul.xtl 128 128 128 3 > /data2/github/softwarewrighter/X_eTaL-WSL/rec/bench/beast48/par-scratch/j023.txt) produced no result
+FAIL: j024.txt (scripts/xt run rec/bench/matmul.xtl 128 128 128 3 > /data2/github/softwarewrighter/X_eTaL-WSL/rec/bench/beast48/par-scratch/j024.txt) produced no result
+FAIL: j025.txt (scripts/xt run rec/bench/matmul.xtl 128 128 128 3 > /data2/github/softwarewrighter/X_eTaL-WSL/rec/bench/beast48/par-scratch/j025.txt) produced no result
+FAIL: j026.txt (scripts/xt run rec/bench/matmul.xtl 128 128 128 3 > /data2/github/softwarewrighter/X_eTaL-WSL/rec/bench/beast48/par-scratch/j026.txt) produced no result
+FAIL: j027.txt (scripts/xt run rec/bench/matmul.xtl 128 128 128 3 > /data2/github/softwarewrighter/X_eTaL-WSL/rec/bench/beast48/par-scratch/j027.txt) produced no result
+FAIL: j028.txt (scripts/xt run rec/bench/matmul.xtl 128 128 128 3 > /data2/github/softwarewrighter/X_eTaL-WSL/rec/bench/beast48/par-scratch/j028.txt) produced no result
+FAIL: j029.txt (scripts/xt run rec/bench/matmul.xtl 128 128 128 3 > /data2/github/softwarewrighter/X_eTaL-WSL/rec/bench/beast48/par-scratch/j029.txt) produced no result
+FAIL: j030.txt (scripts/xt run rec/bench/matmul.xtl 128 128 128 3 > /data2/github/softwarewrighter/X_eTaL-WSL/rec/bench/beast48/par-scratch/j030.txt) produced no result
+FAIL: j031.txt (scripts/xt run rec/bench/matmul.xtl 128 128 128 3 > /data2/github/softwarewrighter/X_eTaL-WSL/rec/bench/beast48/par-scratch/j031.txt) produced no result
+FAIL: j032.txt (scripts/xt run rec/bench/matmul.xtl 128 128 128 3 > /data2/github/softwarewrighter/X_eTaL-WSL/rec/bench/beast48/par-scratch/j032.txt) produced no result
+FAIL: j033.txt (scripts/xt run rec/bench/matmul.xtl 128 128 128 3 > /data2/github/softwarewrighter/X_eTaL-WSL/rec/bench/beast48/par-scratch/j033.txt) produced no result
+FAIL: j034.txt (scripts/xt run rec/bench/matmul.xtl 128 128 128 3 > /data2/github/softwarewrighter/X_eTaL-WSL/rec/bench/beast48/par-scratch/j034.txt) produced no result
+FAIL: j035.txt (scripts/xt run rec/bench/matmul.xtl 128 128 128 3 > /data2/github/softwarewrighter/X_eTaL-WSL/rec/bench/beast48/par-scratch/j035.txt) produced no result
+FAIL: j036.txt (scripts/xt run rec/bench/matmul.xtl 128 128 128 3 > /data2/github/softwarewrighter/X_eTaL-WSL/rec/bench/beast48/par-scratch/j036.txt) produced no result
+FAIL: j037.txt (scripts/xt run rec/bench/matmul.xtl 128 128 128 3 > /data2/github/softwarewrighter/X_eTaL-WSL/rec/bench/beast48/par-scratch/j037.txt) produced no result
+FAIL: j038.txt (scripts/xt run rec/bench/matmul.xtl 128 128 128 3 > /data2/github/softwarewrighter/X_eTaL-WSL/rec/bench/beast48/par-scratch/j038.txt) produced no result
+FAIL: j040.txt (scripts/xt run rec/bench/matmul.xtl 128 128 128 3 > /data2/github/softwarewrighter/X_eTaL-WSL/rec/bench/beast48/par-scratch/j040.txt) produced no result
+FAIL: j039.txt (scripts/xt run rec/bench/matmul.xtl 128 128 128 3 > /data2/github/softwarewrighter/X_eTaL-WSL/rec/bench/beast48/par-scratch/j039.txt) produced no result
+FAIL: j042.txt (scripts/xt run rec/bench/matmul.xtl 128 128 128 3 > /data2/github/softwarewrighter/X_eTaL-WSL/rec/bench/beast48/par-scratch/j042.txt) produced no result
+FAIL: j041.txt (scripts/xt run rec/bench/matmul.xtl 128 128 128 3 > /data2/github/softwarewrighter/X_eTaL-WSL/rec/bench/beast48/par-scratch/j041.txt) produced no result
+FAIL: j044.txt (scripts/xt run rec/bench/matmul.xtl 128 128 128 3 > /data2/github/softwarewrighter/X_eTaL-WSL/rec/bench/beast48/par-scratch/j044.txt) produced no result
+FAIL: j043.txt (scripts/xt run rec/bench/matmul.xtl 128 128 128 3 > /data2/github/softwarewrighter/X_eTaL-WSL/rec/bench/beast48/par-scratch/j043.txt) produced no result
+FAIL: j045.txt (scripts/xt run rec/bench/matmul.xtl 128 128 128 3 > /data2/github/softwarewrighter/X_eTaL-WSL/rec/bench/beast48/par-scratch/j045.txt) produced no result
+FAIL: j046.txt (scripts/xt run rec/bench/matmul.xtl 128 128 128 3 > /data2/github/softwarewrighter/X_eTaL-WSL/rec/bench/beast48/par-scratch/j046.txt) produced no result
+FAIL: j047.txt (scripts/xt run rec/bench/matmul.xtl 128 128 128 3 > /data2/github/softwarewrighter/X_eTaL-WSL/rec/bench/beast48/par-scratch/j047.txt) produced no result
+FAIL: j048.txt (scripts/xt run rec/bench/matmul.xtl 128 128 128 3 > /data2/github/softwarewrighter/X_eTaL-WSL/rec/bench/beast48/par-scratch/j048.txt) produced no result
+FAIL: j001.txt (scripts/xt run rec/bench/matmul.xtl 128 128 128 3 > /data2/github/softwarewrighter/X_eTaL-WSL/rec/bench/beast48/par-scratch/j001.txt)
+FAIL: j002.txt (scripts/xt run rec/bench/matmul.xtl 128 128 128 3 > /data2/github/softwarewrighter/X_eTaL-WSL/rec/bench/beast48/par-scratch/j002.txt)
+FAIL: j003.txt (scripts/xt run rec/bench/matmul.xtl 128 128 128 3 > /data2/github/softwarewrighter/X_eTaL-WSL/rec/bench/beast48/par-scratch/j003.txt)
+FAIL: j004.txt (scripts/xt run rec/bench/matmul.xtl 128 128 128 3 > /data2/github/softwarewrighter/X_eTaL-WSL/rec/bench/beast48/par-scratch/j004.txt)
+FAIL: j005.txt (scripts/xt run rec/bench/matmul.xtl 128 128 128 3 > /data2/github/softwarewrighter/X_eTaL-WSL/rec/bench/beast48/par-scratch/j005.txt)
+FAIL: j006.txt (scripts/xt run rec/bench/matmul.xtl 128 128 128 3 > /data2/github/softwarewrighter/X_eTaL-WSL/rec/bench/beast48/par-scratch/j006.txt)
+FAIL: j007.txt (scripts/xt run rec/bench/matmul.xtl 128 128 128 3 > /data2/github/softwarewrighter/X_eTaL-WSL/rec/bench/beast48/par-scratch/j007.txt)
+FAIL: j008.txt (scripts/xt run rec/bench/matmul.xtl 128 128 128 3 > /data2/github/softwarewrighter/X_eTaL-WSL/rec/bench/beast48/par-scratch/j008.txt)
+FAIL: j009.txt (scripts/xt run rec/bench/matmul.xtl 128 128 128 3 > /data2/github/softwarewrighter/X_eTaL-WSL/rec/bench/beast48/par-scratch/j009.txt)
+FAIL: j010.txt (scripts/xt run rec/bench/matmul.xtl 128 128 128 3 > /data2/github/softwarewrighter/X_eTaL-WSL/rec/bench/beast48/par-scratch/j010.txt)
+FAIL: j011.txt (scripts/xt run rec/bench/matmul.xtl 128 128 128 3 > /data2/github/softwarewrighter/X_eTaL-WSL/rec/bench/beast48/par-scratch/j011.txt)
+FAIL: j012.txt (scripts/xt run rec/bench/matmul.xtl 128 128 128 3 > /data2/github/softwarewrighter/X_eTaL-WSL/rec/bench/beast48/par-scratch/j012.txt)
+FAIL: j013.txt (scripts/xt run rec/bench/matmul.xtl 128 128 128 3 > /data2/github/softwarewrighter/X_eTaL-WSL/rec/bench/beast48/par-scratch/j013.txt)
+FAIL: j014.txt (scripts/xt run rec/bench/matmul.xtl 128 128 128 3 > /data2/github/softwarewrighter/X_eTaL-WSL/rec/bench/beast48/par-scratch/j014.txt)
+FAIL: j015.txt (scripts/xt run rec/bench/matmul.xtl 128 128 128 3 > /data2/github/softwarewrighter/X_eTaL-WSL/rec/bench/beast48/par-scratch/j015.txt)
+FAIL: j016.txt (scripts/xt run rec/bench/matmul.xtl 128 128 128 3 > /data2/github/softwarewrighter/X_eTaL-WSL/rec/bench/beast48/par-scratch/j016.txt)
+FAIL: j017.txt (scripts/xt run rec/bench/matmul.xtl 128 128 128 3 > /data2/github/softwarewrighter/X_eTaL-WSL/rec/bench/beast48/par-scratch/j017.txt)
+FAIL: j018.txt (scripts/xt run rec/bench/matmul.xtl 128 128 128 3 > /data2/github/softwarewrighter/X_eTaL-WSL/rec/bench/beast48/par-scratch/j018.txt)
+FAIL: j019.txt (scripts/xt run rec/bench/matmul.xtl 128 128 128 3 > /data2/github/softwarewrighter/X_eTaL-WSL/rec/bench/beast48/par-scratch/j019.txt)
+FAIL: j020.txt (scripts/xt run rec/bench/matmul.xtl 128 128 128 3 > /data2/github/softwarewrighter/X_eTaL-WSL/rec/bench/beast48/par-scratch/j020.txt)
+FAIL: j021.txt (scripts/xt run rec/bench/matmul.xtl 128 128 128 3 > /data2/github/softwarewrighter/X_eTaL-WSL/rec/bench/beast48/par-scratch/j021.txt)
+FAIL: j022.txt (scripts/xt run rec/bench/matmul.xtl 128 128 128 3 > /data2/github/softwarewrighter/X_eTaL-WSL/rec/bench/beast48/par-scratch/j022.txt)
+FAIL: j023.txt (scripts/xt run rec/bench/matmul.xtl 128 128 128 3 > /data2/github/softwarewrighter/X_eTaL-WSL/rec/bench/beast48/par-scratch/j023.txt)
+FAIL: j024.txt (scripts/xt run rec/bench/matmul.xtl 128 128 128 3 > /data2/github/softwarewrighter/X_eTaL-WSL/rec/bench/beast48/par-scratch/j024.txt)
+FAIL: j025.txt (scripts/xt run rec/bench/matmul.xtl 128 128 128 3 > /data2/github/softwarewrighter/X_eTaL-WSL/rec/bench/beast48/par-scratch/j025.txt)
+FAIL: j026.txt (scripts/xt run rec/bench/matmul.xtl 128 128 128 3 > /data2/github/softwarewrighter/X_eTaL-WSL/rec/bench/beast48/par-scratch/j026.txt)
+FAIL: j027.txt (scripts/xt run rec/bench/matmul.xtl 128 128 128 3 > /data2/github/softwarewrighter/X_eTaL-WSL/rec/bench/beast48/par-scratch/j027.txt)
+FAIL: j028.txt (scripts/xt run rec/bench/matmul.xtl 128 128 128 3 > /data2/github/softwarewrighter/X_eTaL-WSL/rec/bench/beast48/par-scratch/j028.txt)
+FAIL: j029.txt (scripts/xt run rec/bench/matmul.xtl 128 128 128 3 > /data2/github/softwarewrighter/X_eTaL-WSL/rec/bench/beast48/par-scratch/j029.txt)
+FAIL: j030.txt (scripts/xt run rec/bench/matmul.xtl 128 128 128 3 > /data2/github/softwarewrighter/X_eTaL-WSL/rec/bench/beast48/par-scratch/j030.txt)
+FAIL: j031.txt (scripts/xt run rec/bench/matmul.xtl 128 128 128 3 > /data2/github/softwarewrighter/X_eTaL-WSL/rec/bench/beast48/par-scratch/j031.txt)
+FAIL: j032.txt (scripts/xt run rec/bench/matmul.xtl 128 128 128 3 > /data2/github/softwarewrighter/X_eTaL-WSL/rec/bench/beast48/par-scratch/j032.txt)
+FAIL: j033.txt (scripts/xt run rec/bench/matmul.xtl 128 128 128 3 > /data2/github/softwarewrighter/X_eTaL-WSL/rec/bench/beast48/par-scratch/j033.txt)
+FAIL: j034.txt (scripts/xt run rec/bench/matmul.xtl 128 128 128 3 > /data2/github/softwarewrighter/X_eTaL-WSL/rec/bench/beast48/par-scratch/j034.txt)
+FAIL: j035.txt (scripts/xt run rec/bench/matmul.xtl 128 128 128 3 > /data2/github/softwarewrighter/X_eTaL-WSL/rec/bench/beast48/par-scratch/j035.txt)
+FAIL: j036.txt (scripts/xt run rec/bench/matmul.xtl 128 128 128 3 > /data2/github/softwarewrighter/X_eTaL-WSL/rec/bench/beast48/par-scratch/j036.txt)
+FAIL: j037.txt (scripts/xt run rec/bench/matmul.xtl 128 128 128 3 > /data2/github/softwarewrighter/X_eTaL-WSL/rec/bench/beast48/par-scratch/j037.txt)
+FAIL: j038.txt (scripts/xt run rec/bench/matmul.xtl 128 128 128 3 > /data2/github/softwarewrighter/X_eTaL-WSL/rec/bench/beast48/par-scratch/j038.txt)
+FAIL: j039.txt (scripts/xt run rec/bench/matmul.xtl 128 128 128 3 > /data2/github/softwarewrighter/X_eTaL-WSL/rec/bench/beast48/par-scratch/j039.txt)
+FAIL: j040.txt (scripts/xt run rec/bench/matmul.xtl 128 128 128 3 > /data2/github/softwarewrighter/X_eTaL-WSL/rec/bench/beast48/par-scratch/j040.txt)
+FAIL: j041.txt (scripts/xt run rec/bench/matmul.xtl 128 128 128 3 > /data2/github/softwarewrighter/X_eTaL-WSL/rec/bench/beast48/par-scratch/j041.txt)
+FAIL: j042.txt (scripts/xt run rec/bench/matmul.xtl 128 128 128 3 > /data2/github/softwarewrighter/X_eTaL-WSL/rec/bench/beast48/par-scratch/j042.txt)
+FAIL: j043.txt (scripts/xt run rec/bench/matmul.xtl 128 128 128 3 > /data2/github/softwarewrighter/X_eTaL-WSL/rec/bench/beast48/par-scratch/j043.txt)
+FAIL: j044.txt (scripts/xt run rec/bench/matmul.xtl 128 128 128 3 > /data2/github/softwarewrighter/X_eTaL-WSL/rec/bench/beast48/par-scratch/j044.txt)
+FAIL: j045.txt (scripts/xt run rec/bench/matmul.xtl 128 128 128 3 > /data2/github/softwarewrighter/X_eTaL-WSL/rec/bench/beast48/par-scratch/j045.txt)
+FAIL: j046.txt (scripts/xt run rec/bench/matmul.xtl 128 128 128 3 > /data2/github/softwarewrighter/X_eTaL-WSL/rec/bench/beast48/par-scratch/j046.txt)
+FAIL: j047.txt (scripts/xt run rec/bench/matmul.xtl 128 128 128 3 > /data2/github/softwarewrighter/X_eTaL-WSL/rec/bench/beast48/par-scratch/j047.txt)
+FAIL: j048.txt (scripts/xt run rec/bench/matmul.xtl 128 128 128 3 > /data2/github/softwarewrighter/X_eTaL-WSL/rec/bench/beast48/par-scratch/j048.txt)

@@ -1,0 +1,28 @@
+host	label	command	exit	wall_s	cpu_s	peak_rss_bytes	energy_j
+beast48	bits	scripts/xt run rec/bench/bits.xtl 32000 10	0	0.600	0.590	9678848	unavailable
+beast48	cross-16	scripts/xtx run rec/bench/cross.xtl 16	0	2.380	2.360	9793536	unavailable
+beast48	cross-32	scripts/xtx run rec/bench/cross.xtl 32	0	66.440	66.280	10792960	unavailable
+beast48	floats	scripts/xt run rec/bench/floats.xtl	0	0.060	0.060	7147520	unavailable
+beast48	jacobi-128	timeout 600 scripts/xt run rec/bench/jacobi.xtl 128	124	600.000	598.030	12201984	unavailable
+beast48	jacobi-16	scripts/xt run rec/bench/jacobi.xtl 16	0	2.480	2.470	7348224	unavailable
+beast48	jacobi-32	scripts/xt run rec/bench/jacobi.xtl 32	0	71.320	71.090	7913472	unavailable
+beast48	jacobi-512	timeout 600 scripts/xt run rec/bench/jacobi.xtl 512	124	600.010	597.060	95051776	unavailable
+beast48	linalg-eig-128	scripts/xtx run rec/bench/linalg.xtl 128	0	0.150	0.130	18817024	unavailable
+beast48	linalg-eig-16	scripts/xtx run rec/bench/linalg.xtl 16	0	0.090	0.080	9494528	unavailable
+beast48	linalg-eig-32	scripts/xtx run rec/bench/linalg.xtl 32	0	0.100	0.080	9875456	unavailable
+beast48	linalg-eig-512	scripts/xtx run rec/bench/linalg.xtl 512	0	1.480	1.470	185819136	unavailable
+beast48	matmul-1024	scripts/xt run rec/bench/matmul.xtl 1024 1024 1024 1	0	354.160	352.970	148660224	unavailable
+beast48	matmul-256	scripts/xt run rec/bench/matmul.xtl 256 256 256 5	0	23.380	23.300	17076224	unavailable
+beast48	matmul-64	scripts/xt run rec/bench/matmul.xtl 64 64 64 200	0	14.950	14.900	6991872	unavailable
+beast48	matmul-zoo-1000x20x20	scripts/xt run rec/bench/matmul.xtl 1000 20 20 20	0	2.370	2.360	8978432	unavailable
+beast48	matmul-zoo-1000x20x2	scripts/xt run rec/bench/matmul.xtl 1000 20 2 500	0	5.930	5.910	8097792	unavailable
+beast48	matmul-zoo-1000x2x20	scripts/xt run rec/bench/matmul.xtl 1000 2 20 500	0	7.060	7.040	8073216	unavailable
+beast48	mlp-100	scripts/xt run rec/bench/mlp.xtl 100	0	42.320	42.170	11988992	unavailable
+beast48	par-j16	scripts/par.sh -j 16 /data2/github/softwarewrighter/X_eTaL-WSL/rec/bench/beast48/jobs-par.txt	1	6.440	96.380	9248768	unavailable
+beast48	par-j1	scripts/par.sh -j 1 /data2/github/softwarewrighter/X_eTaL-WSL/rec/bench/beast48/jobs-par.txt	1	90.210	90.060	9068544	unavailable
+beast48	par-j24	scripts/par.sh -j 24 /data2/github/softwarewrighter/X_eTaL-WSL/rec/bench/beast48/jobs-par.txt	1	5.480	101.960	9572352	unavailable
+beast48	par-j2	scripts/par.sh -j 2 /data2/github/softwarewrighter/X_eTaL-WSL/rec/bench/beast48/jobs-par.txt	1	45.640	90.990	9273344	unavailable
+beast48	par-j48	scripts/par.sh -j 48 /data2/github/softwarewrighter/X_eTaL-WSL/rec/bench/beast48/jobs-par.txt	1	4.740	207.430	9347072	unavailable
+beast48	par-j4	scripts/par.sh -j 4 /data2/github/softwarewrighter/X_eTaL-WSL/rec/bench/beast48/jobs-par.txt	1	24.000	94.330	9105408	unavailable
+beast48	par-j8	scripts/par.sh -j 8 /data2/github/softwarewrighter/X_eTaL-WSL/rec/bench/beast48/jobs-par.txt	1	12.430	96.400	9342976	unavailable
+beast48	summary-beast48	matmul-zoo-1000x2x20	scripts/xt run rec/bench/matmul.xtl 1000 2 20 500	0	7.060	7.040	8073216

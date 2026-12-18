@@ -1,6 +1,6 @@
 number = 3
 slug = "bench"
-status = "pending"
+status = "in-progress"
 description = 'Saga 1 step 3: bench (docs/plan.md, "The speed budget", L2, L3, L10, L12). Me...'
 role = "production"
 context_files = []

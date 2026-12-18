@@ -1,0 +1,26 @@
+#!/usr/bin/env xetal
+## The floating-point primitives at fixed values, in full: where a
+## cross-machine difference would first appear (docs/plan.md, L12,
+## "Floats across machines"). exp, log, sqrt, powers, division, pi and
+## e, then a summation whose order the interpreter fixes. The macOS
+## run must match this output byte for byte; if not, the first
+## differing line names the primitive. Run from the repository root:
+##   scripts/xt run rec/bench/floats.xtl
+
+e_xp 0.5
+e_xp 1.0
+e_xp -3.25
+l_og 0.5
+l_og 10.0
+2.0 ^ 0.5
+2.0 ^ 3.7
+0.1 ^ 0.1
+7.0 / 13.0
+1.0 / 3.0 / 7.0
+1.0 / 0.1 / 0.1 / 0.1
+v := f_loat r_ange 1000
+'+ r_/ v
+'+ r_/ r_ev v
+n_eg e_xp 100.0
+e_xp l_og 2.718281828459045
+p_i @
