@@ -29,3 +29,4 @@
 .DS_Store
 *.tmp
 libs/*/demos/member.txt
+libs/*/tests/member.txt
