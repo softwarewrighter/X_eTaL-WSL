@@ -1,6 +1,6 @@
 number = 5
 slug = "zoo"
-status = "pending"
+status = "in-progress"
 description = "Saga 1 step 5: zoo (docs/plan.md, L3, L8, L9, L10). libs/Zoo and zoo/, test-f..."
 role = "production"
 context_files = []

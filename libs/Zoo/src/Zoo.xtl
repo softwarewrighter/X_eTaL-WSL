@@ -1,0 +1,130 @@
+## Zoo: the manifest: a member's whole record as one line, its content
+## hash, and the task of its spec
+## Import it with an alias of your choice: "z:" u_se< "Zoo".
+## The reference is libs/Zoo/docs/README.md.
+## Names with l: are exported; the others are private to this file.
+##
+## A manifest is one line a member (docs/plan.md, L8), tab-separated,
+## fixed columns: the spec that drives generation (id, task family,
+## task seed, task noise, widths, init seed, data seed, optimizer,
+## learning rate, epochs, checkpoint interval, zoo split) and, after
+## training, what it produced (the accuracy and loss on each of the
+## three data splits, the multiply-adds, the wall time, a content hash
+## of the final weights). z:l_ine and z:p_arse are the two directions;
+## z:t_ask turns a task spec into the Tasks library's task; z:h_ash is
+## the content hash. The large zoo's weights are never committed: a
+## member regenerates bit for bit from its line (the fixture zoo in
+## zoo/ is the committed proof).
+
+"m:" u_se< "Mlp"
+"ta:" u_se< "Tasks"
+
+### The content hash
+
+## `z:h_ash m`: a 32-bit FNV-1a over the model's text (its widths and
+## every weight, each Float as it prints): the same model hashes the
+## same, on every machine (integer arithmetic only); a model that
+## differs in any bit does not.
+## >> "z:" u_se< "Zoo"
+## >> "m:" u_se< "Mlp"
+## >> a := 3 m:i_nit 2 4 2
+## >> b := 3 m:i_nit 2 4 2
+## >> ha := z:h_ash a
+## >> ha = z:h_ash b
+## 1
+l:h_ash := { m ->
+  codes := []U_CS m:t_ext m
+  n := t_ally codes
+  (_, h) := n '{ (k, h) ->
+    c := k s_elect codes
+    (k + 1, ((h b_itXor c) * 16777619) m_od 4294967296)
+  } p_ower (1, 2166136261)
+  h
+}
+
+### The manifest line
+
+## `z:l_ine fields`: the member's whole record as one line: the fields,
+## tab-separated, in the fixed order (id, family, task seed, noise,
+## widths, init seed, data seed, optimizer, learning rate, epochs,
+## checkpoint interval, zoo split, train accuracy, validation
+## accuracy, test accuracy, train loss, validation loss, test loss,
+## multiply-adds, wall seconds, hash); the widths are one field,
+## space-separated. z:p_arse is its inverse.
+## >> "z:" u_se< "Zoo"
+## >> t := z:l_ine (7, "xor", 1001, 0.15, 2 20 20 2, 5, 1001, "adam", 0.02, 100, 25, 1, 0.98, 0.97, 0.96, 0.05, 0.06, 0.07, 432600000, 91.2, 123456789)
+## >> d_isclose f_irst ((t != []U_CHAR 9) p_artition t)
+## 7
+l:l_ine := { fields ->
+  (id, family, tseed, noise, widths, iseed, dseed, opt, lr, ep, ck, zs, tra, va, tea, trl, val, tel, macs, wall, hsh) := fields
+  tab := []U_CHAR 9
+  p1 := f_ormat id
+  p2 := family
+  p3 := f_ormat tseed
+  p4 := f_ormat noise
+  p5 := f_ormat widths
+  p6 := f_ormat iseed
+  p7 := f_ormat dseed
+  p8 := opt
+  p9 := f_ormat lr
+  p10 := f_ormat ep
+  p11 := f_ormat ck
+  p12 := f_ormat zs
+  p13 := f_ormat tra
+  p14 := f_ormat va
+  p15 := f_ormat tea
+  p16 := f_ormat trl
+  p17 := f_ormat val
+  p18 := f_ormat tel
+  p19 := f_ormat macs
+  p20 := f_ormat wall
+  p21 := f_ormat hsh
+  p1 c_at tab c_at p2 c_at tab c_at p3 c_at tab c_at p4 c_at tab c_at p5 c_at tab c_at p6 c_at tab c_at p7 c_at tab c_at p8 c_at tab c_at p9 c_at tab c_at p10 c_at tab c_at p11 c_at tab c_at p12 c_at tab c_at p13 c_at tab c_at p14 c_at tab c_at p15 c_at tab c_at p16 c_at tab c_at p17 c_at tab c_at p18 c_at tab c_at p19 c_at tab c_at p20 c_at tab c_at p21
+}
+
+## `z:p_arse t`: the fields of a manifest line (z:l_ine's inverse);
+## the widths are one field, space-separated.
+## >> "z:" u_se< "Zoo"
+## >> (id, family, tseed, noise, widths, iseed, dseed, opt, lr, ep, ck, zs, tra, va, tea, trl, val, tel, macs, wall, hsh) := z:p_arse (z:l_ine (7, "xor", 1001, 0.15, 2 20 20 2, 5, 1001, "adam", 0.02, 100, 25, 1, 0.98, 0.97, 0.96, 0.05, 0.06, 0.07, 432600000, 91.2, 123456789))
+## >> family
+## xor
+l:p_arse := { t ->
+  tab := []U_CHAR 9
+  f := (t != tab) p_artition t
+  c1 := d_isclose (1 s_elect f)
+  c3 := d_isclose (3 s_elect f)
+  c4 := d_isclose (4 s_elect f)
+  c5 := d_isclose (5 s_elect f)
+  c6 := d_isclose (6 s_elect f)
+  c7 := d_isclose (7 s_elect f)
+  c9 := d_isclose (9 s_elect f)
+  c10 := d_isclose (10 s_elect f)
+  c11 := d_isclose (11 s_elect f)
+  c12 := d_isclose (12 s_elect f)
+  c13 := d_isclose (13 s_elect f)
+  c14 := d_isclose (14 s_elect f)
+  c15 := d_isclose (15 s_elect f)
+  c16 := d_isclose (16 s_elect f)
+  c17 := d_isclose (17 s_elect f)
+  c18 := d_isclose (18 s_elect f)
+  c19 := d_isclose (19 s_elect f)
+  c20 := d_isclose (20 s_elect f)
+  c21 := d_isclose (21 s_elect f)
+  (f_loor f_irst n_umbers c1, d_isclose (2 s_elect f), f_loor f_irst n_umbers c3, f_irst n_umbers c4, f_loor n_umbers c5, f_loor f_irst n_umbers c6, f_loor f_irst n_umbers c7, d_isclose (8 s_elect f), f_irst n_umbers c9, f_loor f_irst n_umbers c10, f_loor f_irst n_umbers c11, f_loor f_irst n_umbers c12, f_irst n_umbers c13, f_irst n_umbers c14, f_irst n_umbers c15, f_irst n_umbers c16, f_irst n_umbers c17, f_irst n_umbers c18, f_loor f_irst n_umbers c19, f_irst n_umbers c20, f_loor f_irst n_umbers c21)
+}
+
+### The task of a spec
+
+## `z:t_ask (family, seed, noise)`: the Tasks library's task of that
+## spec: xor, spiral (two turns) or moons, from (seed, noise). The
+## task of a manifest line's columns 2 to 4.
+## >> "z:" u_se< "Zoo"
+## >> "ta:" u_se< "Tasks"
+## >> (X, y) := (z:t_ask ("xor", 1001, 0.15)) ta:s_plit 1
+## >> s_hape X
+## 2048 2
+l:t_ask := { (family, seed, noise) ->
+  family m_atch "xor" ? { w -> (seed, noise) ta:x_or w }
+  family m_atch "spiral" ? { w -> (seed, 2.0, noise) ta:s_piral w }
+  { w -> (seed, noise) ta:m_oons w }
+}

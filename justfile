@@ -7,7 +7,7 @@ set positional-arguments
 default:
     @just --list
 
-# The gate: toolchain, templates, libraries, experiments, parallel, measurement, languages, spelling, CHANGES.md, markdown
+# The gate: toolchain, templates, libraries, experiments, parallel, zoos, measurement, languages, spelling, CHANGES.md, markdown
 gate:
     scripts/gate.sh
 
@@ -122,6 +122,19 @@ measure dir label command:
 # The speed budget, measured (rec/bench/<host>/; about 25 min; BENCH_FORCE=1 reruns)
 bench:
     scripts/bench.sh
+
+# Train every member of a zoo not yet made, one process a core, into work/zoo/NAME: just zoo fixture
+zoo name:
+    scripts/zoo.sh "$1"
+
+# Make a zoo again from its manifest and compare every hash: just zoo-verify fixture
+zoo-verify name:
+    scripts/zoo-verify.sh "$1"
+
+# The zoo scripts on a tiny zoo, the fixture made again, every offline record complete
+check-zoo:
+    scripts/test-zoo.sh
+    scripts/check-zoo.sh
 
 # The templates and the scripts that use them, checked together
 selftest:

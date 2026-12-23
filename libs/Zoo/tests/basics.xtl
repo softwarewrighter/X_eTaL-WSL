@@ -1,0 +1,42 @@
+#!/usr/bin/env xetal
+## Zoo: the basics. Run with "just run-lib Zoo basics".
+"z:" u_se< "Zoo"
+"m:" u_se< "Mlp"
+"ta:" u_se< "Tasks"
+"k:" u_se< "Check"
+
+### The content hash: the same model hashes the same, another does not
+
+a := 3 m:i_nit 2 4 2
+b := 3 m:i_nit 2 4 2
+c := 4 m:i_nit 2 4 2
+ha := z:h_ash a
+hc := z:h_ash c
+"the same model, the same hash" k:t_est ha k:i_s z:h_ash b
+"another seed, another hash" k:t_est k:t_rue n_ot (ha = hc)
+z1 := 1 m:l_ayer a
+aw := (1, 0.0 * z1) m:w_ith a
+haw := z:h_ash aw
+"the hash of a changed model changes" k:t_est k:t_rue n_ot (ha = haw)
+"the hash is a 32-bit number" k:t_est k:t_rue (ha >= 0) & (ha < 4294967296)
+
+### The manifest line: a member's whole record, one line
+
+fields := (7, "xor", 1001, 0.15, 2 20 20 2, 5, 1001, "adam", 0.02, 100, 25, 1, 0.98, 0.97, 0.96, 0.05, 0.06, 0.07, 432600000, 91.2, 123456789)
+line := z:l_ine fields
+"the line's fields" k:t_est k:t_rue fields m_atch z:p_arse line
+"the line is one line" k:t_est 1 k:i_s t_ally ((line != []U_CHAR 10) p_artition line)
+"the line begins with the id" k:t_est "7" k:i_s d_isclose f_irst ((line != []U_CHAR 9) p_artition line)
+line8 := z:l_ine (8, "xor", 1001, 0.15, 2 20 20 2, 5, 1001, "adam", 0.02, 100, 25, 1, 0.98, 0.97, 0.96, 0.05, 0.06, 0.07, 432600000, 91.2, 123456789)
+"another id, another line" k:t_est k:t_rue n_ot (line m_atch line8)
+
+### The task of a member's spec: family, seed, noise
+
+tx := z:t_ask ("xor", 1001, 0.15)
+(X, y) := tx ta:s_plit 1
+"shape" k:t_est (2048 2) k:i_s s_hape X
+"labels" k:t_est k:t_rue '& r_/ (y >= 1) & y <= 2
+ts := z:t_ask ("spiral", 1001, 0.15)
+(Q, q) := ts ta:s_plit 3
+(Xs, ys) := ts ta:s_plit 1
+"another family, another task" k:t_est k:t_rue n_ot (X m_atch Xs)

@@ -1,0 +1,11 @@
+ok: the same model, the same hash
+ok: another seed, another hash
+ok: the hash of a changed model changes
+ok: the hash is a 32-bit number
+ok: the line's fields
+ok: the line is one line
+ok: the line begins with the id
+ok: another id, another line
+ok: shape
+ok: labels
+ok: another family, another task

@@ -1,0 +1,26 @@
+#!/usr/bin/env xetal
+## Zoo in use: a member's record line, its content hash, and the task
+## its spec names. Run with "just demo-lib Zoo example".
+"z:" u_se< "Zoo"
+"m:" u_se< "Mlp"
+"ta:" u_se< "Tasks"
+
+### A member's whole record, one line
+mm := 5 m:i_nit 2 4 2
+"the content hash:"
+z:h_ash mm
+
+line := z:l_ine (7, "xor", 1001, 0.15, 2 20 20 2, 5, 1001, "adam", 0.02, 100, 25, 1, 0.98, 0.97, 0.96, 0.05, 0.06, 0.07, 432600000, 91.2, 123456789)
+"the line:"
+line
+"parsed back, the id and the widths:"
+(id, family, tseed, noise, widths, iseed, dseed, opt, lr, ep, ck, zs, tra, va, tea, trl, val, tel, macs, wall, hsh) := z:p_arse line
+fid := f_ormat id
+fw := f_ormat widths
+fid c_at " " c_at fw
+
+### The task of a spec: family, seed, noise
+t := z:t_ask ("spiral", 1001, 0.15)
+(X, y) := t ta:s_plit 1
+"the task's training split:"
+s_hape X

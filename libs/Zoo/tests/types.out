@@ -1,0 +1,4 @@
+l:h_ash : Box a -> Int
+l:l_ine : (a, Char, b, c, d, e, f, Char, g, h, i, j, k, l, m, n, o, p, q, r, s) -> Char
+l:p_arse : Char -> (Int, Char, Int, Float, Int, Int, Int, Char, Float, Int, Int, Int, Float, Float, Float, Float, Float, Float, Int, Float, Int)
+l:t_ask : (Char, Int, Float) -> (Int, Int) -> (Float, Int)

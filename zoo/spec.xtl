@@ -1,0 +1,52 @@
+#!/usr/bin/env xetal
+## A zoo's spec: the input manifest (docs/plan.md, L8, L9) -- one line
+## a member, the spec columns, written to zoo/NAME/spec.tsv. The
+## members are a deterministic sweep of the factors that vary what a
+## network learns: the task family (xor, spiral, moons) by id mod 3,
+## the task noise (0.0, 0.1, 0.2, 0.3) by the next base-3 digit, the
+## widths (four, from 2-8-8-2 to 2-32-32-2) and the learning rate
+## (0.005, 0.01, 0.02, 0.05) by higher digits; the task seed is
+## 1000 + id and the init seed the id itself. The zoo split (L9:
+## train-zoo 70 percent, validation-zoo 15, test-zoo 15) is by
+## contiguous id blocks. With the third argument "small" every member
+## is a 2-8-8-2 for 50 epochs (the fixture zoo, quick in the gate);
+## otherwise the widths sweep and 100 epochs.
+##   scripts/xt run zoo/spec.xtl NAME COUNT [small]
+
+nl := []U_CHAR 10
+tab := []U_CHAR 9
+fx := e_nclose "xor"
+fs := e_nclose "spiral"
+fm := e_nclose "moons"
+fam := fx c_at fs c_at fm
+noi := 0.0 0.1 0.2 0.3
+lrs := 0.005 0.01 0.02 0.05
+w1 := e_nclose "2 8 8 2"
+w2 := e_nclose "2 16 16 2"
+w3 := e_nclose "2 20 20 2"
+w4 := e_nclose "2 32 32 2"
+wis := w1 c_at w2 c_at w3 c_at w4
+count := f_loor f_irst n_umbers d_isclose (2 s_elect []ARGS)
+small := 3 <= t_ally []ARGS
+
+# One member's spec line, tab-separated, from its id.
+u:s_pec := { id ->
+  kf := 1 + ((id - 1) m_od 3)
+  f := d_isclose (kf s_elect fam)
+  kn := 1 + (((id - 1) d_iv 3) m_od 4)
+  no := kn s_elect noi
+  kw := 1 + ((1 - small) * (((id - 1) d_iv 12) m_od 4))
+  wi := d_isclose (kw s_elect wis)
+  kl := 1 + (((id - 1) d_iv 48) m_od 4)
+  lr := kl s_elect lrs
+  ep := 100 - 50 * small
+  z := 1 + (id > (7 * count) d_iv 10) + (id > (85 * count) d_iv 100)
+  (f_ormat id) c_at tab c_at f c_at tab c_at (f_ormat 1000 + id) c_at tab c_at (f_ormat no) c_at tab c_at wi c_at tab c_at (f_ormat id) c_at tab c_at (f_ormat 1000 + id) c_at tab c_at "adam" c_at tab c_at (f_ormat lr) c_at tab c_at (f_ormat ep) c_at tab c_at "25" c_at tab c_at (f_ormat z)
+}
+
+# All the lines, joined.
+lines := '{ i -> (u:s_pec i) c_at nl } m_ap r_ange count
+spec := e_nlist lines
+name := d_isclose (1 s_elect []ARGS)
+_ := spec []N_PUT ("zoo/" c_at name c_at "/spec.tsv")
+count
