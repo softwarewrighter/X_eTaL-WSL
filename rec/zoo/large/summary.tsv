@@ -1,0 +1,9 @@
+members	2000
+multiply-adds	624505651200
+wall-seconds	451543
+split-1	1400 members	mean train 0.8357	mean validation 0.8302	mean test 0.8301
+split-2	300 members	mean train 0.8362	mean validation 0.8285	mean test 0.8303
+split-3	300 members	mean train 0.8335	mean validation 0.8282	mean test 0.8281
+task xor	667 members	mean test 0.8868
+task spiral	667 members	mean test 0.7157
+task moons	666 members	mean test 0.8871

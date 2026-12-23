@@ -80,6 +80,7 @@ here (flat across shapes; 1024-square costs 141 MB), the MLP below at
 | --- | ------------- | ------------------- | ---------------------- |
 | train a 500-weight MLP, 1,000 examples, 100 epochs (522 weights in truth: 2-20-20-2, full-batch Adam) | 1.44e8 | 42.3 s (11 MB) | - |
 | a zoo of 2,000 such models | 2.9e11 | 23.5 h | 74 min at -j 48 (19.1x; 57 min at -j 24, the physical cores' sweet spot) |
+| the zoo of 2,000 as made (`rec/zoo/large`: widths 8 to 32, 2,048 examples) | 6.2e11 | - | 2 h 39 min at -j 48 (124 h of CPU time) |
 | align one pair (Hungarian on 32 units) and a 21-point interpolation | about 1e7 | about 3 s (at the measured rate) | - |
 | eigendecompose and SVD a 512-square symmetric matrix through `la:` | - | 1.48 s | - |
 | the same by Matrix's cyclic Jacobi | - | 128-square: over 600 s (unfinished); 512-square: over 600 s | - |
@@ -95,8 +96,10 @@ hyper-threading, not bandwidth. Elementwise arithmetic (28 to 50 ns
 an item on other machines) is not measured here; the MLP row is what
 the sagas stand on. So Sagas 1 to 4 fit interpreted X_eTaL with
 process parallelism, and learned representations (Saga 6) do not
-without native kernels (L4). The zoo of 2,000 the plan names stands:
-about an hour offline, regenerable from its manifest.
+without native kernels (L4). The zoo of 2,000 stands: 2 h 39 min
+offline as made in step 5 (wider members and more examples than the
+row above it assumed), and made again from its manifest with every
+hash the same.
 
 ## Decisions
 

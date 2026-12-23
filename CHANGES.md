@@ -10,6 +10,10 @@ Categories: `feat` new capability, `fix` a bug or wrong behavior,
 `design` a decision recorded, `plan` saga planning and reordering,
 `chore` agentrail bookkeeping (step complete, saga archive).
 
+## 2026-12-23
+
+- 00:11 `exp` the large zoo, recorded (rec/zoo/large/; Saga 1 step 5): 2,000 members trained on beast48 in 2 h 39 min at 48 processes, then made again from the manifest alone in 2 h 39 min, every hash the same. The earlier estimate (1 h 46 min) was low: its sample let the wide members run on a half-idle machine. Mean test accuracy 0.830; the task and its noise decide most of it, width and learning rate little, which sets the baseline step 6 must beat. The plan's budget table, README status and ask X1 carry the measured numbers.
+
 ## 2026-12-22
 
 - 19:03 `design` production use recorded (the user's decision): Arch systems with large RAM, with and without GPUs; nothing here may require a GPU, and where there is one it is for the minimal backpropagation still needed (docs/plan.md, "The target machine"; CLAUDE.md).

@@ -1,0 +1,7 @@
+zoo: large, 2000 members
+machine: beast48, Linux x86_64
+commit: 1452db092cfdab50bc8b0e6a506903823b947101
+X_eTaL-ML: c59b7384124c702b4e4a15ac272a989f3859aa6e, X_eTaL: b43a5346a1fa5f433c9c2943c5cf2e960109ecac
+started: 2026-12-22 21:32:30 -0800
+par: 2000 jobs, 0 skipped, 2000 run, at most 48 at once, all results present
+finished: 2026-12-23 00:11:03 -0800

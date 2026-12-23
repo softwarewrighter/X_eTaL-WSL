@@ -54,7 +54,9 @@ How this fits with the repositories it builds on:
 
 ## Status
 
-**Saga 1 (foundations) under way; the scaffold is built.** The plan is
+**Saga 1 (foundations) under way: the networks, the tasks and a
+recorded zoo of 2,000 trained members are built
+([`rec/zoo/`](rec/zoo/README.md)); reading their weights is next.** The plan is
 [`docs/plan.md`](docs/plan.md).
 
 | Part | What | State |
@@ -88,6 +90,7 @@ just eval "'+ r_/ 1 2 3"  # 6: an expression, every library on the search path
 just eval-x "'\"la:\" u_se< \"Linalg\"
 la:s_vdS 2 2 r_eshape 3.0 0.0 0.0 4.0'"  # 4.0 3.0: with the linalg extension
 just par jobs.txt         # run a job list on every core
+just zoo fixture          # train a small zoo, one process a core (zoo/README.md)
 just gate                 # every check
 ```
 
