@@ -1,0 +1,6 @@
+linear on xor, test accuracy:
+0.474609375
+linear on spiral, test accuracy:
+0.501953125
+linear on its variant, test accuracy:
+0.5693359375

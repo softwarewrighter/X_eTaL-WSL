@@ -1,0 +1,306 @@
+## Mlp: a ReLU MLP as a value: flatten and back, forward with every
+## layer's input, loss, accuracy, training, exact save and load
+## Import it with an alias of your choice: "m:" u_se< "Mlp".
+## The reference is libs/Mlp/docs/README.md.
+## Names with l: are exported; the others are private to this file.
+##
+## A model is a vector of boxed layers, each in X_eTaL-ML's NN layout:
+## from i inputs to o outputs an (i + 1) by o matrix, the bias its last
+## row, applied as `x nn:d_ense wb` to a batch x of one example per
+## row (the axis convention, stated once: examples are rows, a layer's
+## weights have one column per output, its bias is the last row).
+## ReLU follows every layer but the last, which gives the logits;
+## softmax is in the loss. A model is a value: training and editing
+## give a new one, the old is kept. Flattened, a model is one Float
+## vector, its layers' rows in order -- what Sagas 2 to 4 work on.
+## The layout and the text form are X_eTaL-WSP's Model as read at its
+## HEAD, adapted (ask M1 in docs/asks.md); the flattening, the counted
+## multiply-adds, the gradient and the training are this repository's.
+
+"nn:" u_se< "NN"
+"act:" u_se< "Activations"
+"in:" u_se< "Init"
+"op:" u_se< "Optim"
+
+### Making one
+
+## `seed m:i_nit sizes`: a network through the given widths (inputs
+## first, classes last): He initialization (Init) for each ReLU layer,
+## Xavier for the last, layer k drawn as (seed, k); biases 0.
+## >> "m:" u_se< "Mlp"
+## >> m:s_izes 1 m:i_nit 2 20 20 2
+## 2 20 20 2
+l:i_nit := { seed sizes ->
+  L := (t_ally sizes) - 1
+  '{ k ->
+    io := (k s_elect sizes, (k + 1) s_elect sizes)
+    k < L ? e_nclose (seed, k) in:h_e io
+    e_nclose (seed, k) in:x_avier io
+  } e_ach r_ange L
+}
+
+## `m:s_izes m`: the widths, inputs first, classes last.
+## >> "m:" u_se< "Mlp"
+## >> m:s_izes 1 m:i_nit 2 3 2
+## 2 3 2
+l:s_izes := { m -> ((f_irst s_hape d_isclose f_irst m) - 1) c_at '{ b -> f_irst -1 t_ake s_hape d_isclose b } e_ach m }
+
+## `m:p_arams m`: how many numbers the model has, biases included.
+## >> "m:" u_se< "Mlp"
+## >> m:p_arams 1 m:i_nit 2 20 20 2
+## 522
+l:p_arams := { m -> '+ r_/ '{ b -> '* r_/ s_hape d_isclose b } e_ach m }
+
+## `k m:l_ayer m`: layer k (from 1), its bias the last row.
+## >> "m:" u_se< "Mlp"
+## >> s_hape 2 m:l_ayer 1 m:i_nit 2 3 2
+## 4 2
+l:l_ayer := { k m -> d_isclose k s_elect m }
+
+## `(k, wb) m:w_ith m`: the model with layer k replaced by wb (of the
+## same shape, else an error naming the layer), m itself unchanged.
+## >> "m:" u_se< "Mlp"
+## >> mm := 1 m:i_nit 2 3 2
+## >> m2 := (2, 0.0 * 2 m:l_ayer mm) m:w_ith mm
+## >> 0.0 = '+ r_/ r_avel (2 m:l_ayer m2)
+## 1
+l:w_ith := { (k, wb) m ->
+  n_ot (s_hape wb) m_atch s_hape k l:l_ayer m ? "shape" []S_IGNAL "w_ith: layer " c_at (f_ormat k) c_at " is " c_at (f_ormat s_hape k l:l_ayer m) c_at ", not " c_at f_ormat s_hape wb
+  ((k - 1) t_ake m) c_at (e_nclose wb) c_at k d_rop m
+}
+
+### Flatten and back
+
+## `m m:f_latten`: the model as one Float vector, its layers' rows in
+## order, biases included. u_nflatten of it is the model again, bit for
+## bit (the reshape is data movement only).
+## >> "m:" u_se< "Mlp"
+## >> t_ally m:f_latten (1 m:i_nit 2 3 2)
+## 17
+l:f_latten := { m ->
+  L := t_ally m
+  (_, v) := L '{ (k, v) -> (k + 1, v c_at r_avel d_isclose (k s_elect m)) } p_ower (1, 0 r_eshape 0.0)
+  v
+}
+
+## `v m:u_nflatten sizes`: the model of those widths from v's numbers,
+## layer k taking the next (i + 1) * o of them, rows in f_latten's
+## order. An error if v's length is not the widths' total.
+## >> "m:" u_se< "Mlp"
+## >> mm := 1 m:i_nit 2 3 2
+## >> fv := m:f_latten mm
+## >> mm m_atch (fv m:u_nflatten 2 3 2)
+## 1
+l:u_nflatten := { v sizes ->
+  L := (t_ally sizes) - 1
+  total := '+ r_/ '{ k ->
+    i := k s_elect sizes
+    o := (k + 1) s_elect sizes
+    (i + 1) * o
+  } e_ach r_ange L
+  n_ot (t_ally v) = total ? "shape" []S_IGNAL "u_nflatten: " c_at (f_ormat t_ally v) c_at " numbers for widths " c_at f_ormat sizes
+  '{ k ->
+    i := k s_elect sizes
+    o := (k + 1) s_elect sizes
+    io := (i + 1) c_at o
+    n := (i + 1) * o
+    prior := '{ j ->
+      jj := j s_elect sizes
+      jo := (j + 1) s_elect sizes
+      (jj + 1) * jo
+    } e_ach r_ange (k - 1)
+    skip := '+ r_/ prior
+    rest := skip d_ropExact v
+    w := n t_akeExact rest
+    e_nclose (io r_eshape w)
+  } e_ach r_ange L
+}
+
+### Forward, with every layer's input
+
+## `m m:l_ogits x`: the last layer's outputs for the batch x, one row
+## per example (before softmax).
+## >> "m:" u_se< "Mlp"
+## >> s_hape (1 m:i_nit 2 3 2) m:l_ogits 4 2 r_eshape 0.5
+## 4 2
+l:l_ogits := { m x ->
+  (_, z, _) := m l:t_race x
+  z
+}
+
+## `m m:t_race x`: the forward pass with what the later stages read:
+## every layer's input (a vector of boxes, x first), the logits, and
+## the multiply-adds it ran: one a term of every layer's inner
+## product, each example (the bias adds, it does not multiply). A
+## backward pass costs about twice this, a training step about three
+## times (measured: rec/bench, mlp-100).
+## >> "m:" u_se< "Mlp"
+## >> (ins, z, macs) := (1 m:i_nit 2 3 2) m:t_race 4 2 r_eshape 0.5
+## >> (t_ally ins) c_at macs
+## 2 48
+l:t_race := { m x ->
+  L := t_ally m
+  (_, h, ins) := (L - 1) '{ (k, h, ins) ->
+    a := act:r_elu h nn:d_ense d_isclose k s_elect m
+    (k + 1, a, ins c_at e_nclose a)
+  } p_ower (1, x, 1 r_eshape e_nclose x)
+  outputs := '+ r_/ 1 d_rop l:s_izes m
+  p := l:p_arams m
+  macs := (t_ally x) * (p - outputs)
+  (ins, h nn:d_ense d_isclose L s_elect m, macs)
+}
+
+## `x m:t_race2 m`: just the counted multiply-adds of t_race (L10: a
+## program reports its own cost): each example's input-output product
+## a layer, the bias row uncounted.
+## >> "m:" u_se< "Mlp"
+## >> (4 2 r_eshape 0.5) m:t_race2 1 m:i_nit 2 3 2
+## 48
+l:t_race2 := { x m ->
+  (_, _, macs) := m l:t_race x
+  macs
+}
+
+### Loss and accuracy, per example
+
+## `y m:l_osses z`: each example's cross-entropy, -log softmax(z) at
+## its label y (1 to the number of classes), computed stably.
+## >> "m:" u_se< "Mlp"
+## >> 2 1 m:l_osses 2 2 r_eshape 0.0 0.0 1.0 1.0
+## 0.6931471805599453 0.6931471805599453
+l:l_osses := { y z ->
+  P := nn:l_ogSoftmax z
+  n_eg '+ r_/_2 P * (f_irst -1 t_ake s_hape z) nn:o_neHot y
+}
+
+## `(x, y) m:l_oss m`: the batch's mean cross-entropy.
+## >> "m:" u_se< "Mlp"
+## >> (2 2 r_eshape 0.0 0.0 1.0 1.0, 1 2) m:l_oss (17 r_eshape 0.0) m:u_nflatten 2 3 2
+## 0.6931471805599453
+l:l_oss := { (x, y) m ->
+  z := m l:l_ogits x
+  s := '+ r_/ y l:l_osses z
+  s / f_loat t_ally y
+}
+
+## `y m:c_orrect z`: 1.0 where an example's largest logit is its label
+## (the first, on a tie), else 0.0.
+## >> "m:" u_se< "Mlp"
+## >> 2 1 m:c_orrect 2 2 r_eshape 0.0 1.0 0.0 1.0
+## 1.0 0.0
+l:c_orrect := { y z -> f_loat y = nn:a_rgmax z }
+
+## `y m:a_ccuracy z`: the fraction of examples correct.
+## >> "m:" u_se< "Mlp"
+## >> 2 1 m:a_ccuracy 2 2 r_eshape 0.0 1.0 0.0 1.0
+## 0.5
+l:a_ccuracy := { y z ->
+  c := y l:c_orrect z
+  s := '+ r_/ c
+  s / f_loat t_ally y
+}
+
+### The gradient
+
+## `m m:g_radient (x, y)`: the gradient of the mean cross-entropy
+## loss, as a model: one boxed layer of G for each, the bias row
+## included (the same layout as m, so w_ith and f_latten work on it).
+## Backprop through the ReLUs; checked against central finite
+## differences in tests/basics.xtl.
+## >> "m:" u_se< "Mlp"
+## >> gm := (1 m:i_nit 2 3 2) m:g_radient (2 2 r_eshape 0.3 -0.7 -0.4 0.9, 1 2)
+## >> s_hape 1 m:l_ayer gm
+## 3 3
+l:g_radient := { m (x, y) ->
+  L := t_ally m
+  (ins, z, _) := m l:t_race x
+  P := nn:s_oftmax z
+  D0 := (P - (f_irst -1 t_ake s_hape z) nn:o_neHot y) / f_loat t_ally x
+  (_, _, gs) := L '{ (k, D, gs) ->
+    l := L + 1 - k
+    hb := l s_elect ins
+    h := d_isclose hb
+    ones := h c_at_2 ((t_ally h) c_at 1) r_eshape 1.0
+    G := (o_\ ones) '+ '* i_nner D
+    w := l l:l_ayer m
+    D2 := (D '+ '* i_nner o_\ -1 d_rop w) * f_loat (h > 0.0)
+    (k + 1, D2, gs c_at e_nclose G)
+  } p_ower (1, D0, 0 r_eshape e_nclose 0 r_eshape 0)
+  r_ev gs
+}
+
+### Training
+
+## `(m, lr, epochs) m:t_rain (x, y)`: the model after epochs full-batch
+## Adam steps (Optim, the usual decay rates) at learning rate lr on
+## the batch, starting from m: a new value, m unchanged. One step
+## costs about three forward passes (see t_race).
+## >> "m:" u_se< "Mlp"
+## >> m:s_izes (2 m:i_nit 2 3 2, 0.02, 5) m:t_rain (2 2 r_eshape 0.3 -0.7 -0.4 0.9, 1 2)
+## 2 3 2
+l:t_rain := { (m, lr, epochs) (x, y) ->
+  L := t_ally m
+  z_ero := '{ k ->
+    s := s_hape (k l:l_ayer m)
+    e_nclose (s r_eshape 0.0)
+  } e_ach r_ange L
+  (_, mf, _, _) := (epochs) '{ (t, m, ms, vs) ->
+    g := m l:g_radient (x, y)
+    parts := '{ k ->
+      (w, am, av) := (lr, t) op:a_dam (k l:l_ayer m, k l:l_ayer ms, k l:l_ayer vs, k l:l_ayer g)
+      e_nclose (w, am, av)
+    } e_ach r_ange L
+    m2 := '{ k -> (a, _, _) := d_isclose (k s_elect parts); e_nclose a } e_ach r_ange L
+    ms2 := '{ k -> (_, b, _) := d_isclose (k s_elect parts); e_nclose b } e_ach r_ange L
+    vs2 := '{ k -> (_, _, c) := d_isclose (k s_elect parts); e_nclose c } e_ach r_ange L
+    (t + 1, m2, ms2, vs2)
+  } p_ower (1, m, z_ero, z_ero)
+  mf
+}
+
+### Text
+
+## `m m:t_ext m`: the model as text: a line "mlp" and the widths, then
+## a line per layer, its numbers row by row, each written so that it
+## reads back as the same Float.
+## >> "m:" u_se< "Mlp"
+## >> t := m:t_ext (1 m:i_nit 2 3 2)
+## >> h := (t != []U_CHAR 10) p_artition t
+## >> d_isclose f_irst h
+## mlp 2 3 2
+l:t_ext := { m ->
+  nl := []U_CHAR 10
+  head := "mlp " c_at f_ormat l:s_izes m
+  head c_at e_nlist '{ b -> nl c_at f_ormat r_avel d_isclose b } m_ap m
+}
+
+## `m:p_arse t`: the model in t_ext's form; an error if the numbers
+## do not fill the widths.
+## >> "m:" u_se< "Mlp"
+## >> mm := 1 m:i_nit 2 4 2
+## >> tm := m:t_ext mm
+## >> mm m_atch m:p_arse tm
+## 1
+l:p_arse := { t ->
+  nl := []U_CHAR 10
+  lines := (t != nl) p_artition t
+  s := f_loor n_umbers 4 d_rop d_isclose f_irst lines
+  n_ot (t_ally lines) = t_ally s ? "shape" []S_IGNAL "p_arse: " c_at (f_ormat (t_ally lines) - 1) c_at " layers for widths " c_at f_ormat s
+  '{ k ->
+    io := (1 + k s_elect s) c_at (k + 1) s_elect s
+    v := n_umbers d_isclose (k + 1) s_elect lines
+    n_ot (t_ally v) = '* r_/ io ? "shape" []S_IGNAL "p_arse: layer " c_at (f_ormat k) c_at " has " c_at (f_ormat t_ally v) c_at " numbers, not " c_at f_ormat '* r_/ io
+    e_nclose io r_eshape v
+  } e_ach r_ange (t_ally s) - 1
+}
+
+## `m m:s_ave! path`: the model's text written to the file; gives the
+## path.
+l:s_ave! := { m path ->
+  t := l:t_ext m
+  _ := t []N_PUT path
+  path
+}
+
+## `m:l_oad path`: the model a file holds (s_ave!'s form).
+l:l_oad := { path -> l:p_arse ([]N_GET path) }

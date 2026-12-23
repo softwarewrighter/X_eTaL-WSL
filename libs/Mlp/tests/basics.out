@@ -1,0 +1,22 @@
+ok: seeded sizes
+ok: params, biases included
+ok: layer shape
+ok: another seed, another model
+ok: forward shape
+ok: layer inputs, x first
+ok: the first layer's input is x
+ok: macs, counted
+ok: flatten's length
+ok: the first layer, flattened
+ok: round trip, bit for bit
+ok: losses
+ok: correct
+ok: accuracy
+ok: mean loss
+ok: gradient's shape
+ok: the analytic gradient matches
+ok: the seed's start does not solve it
+ok: training solves it
+ok: the model is a value, m unchanged
+ok: parse of text
+ok: after training too

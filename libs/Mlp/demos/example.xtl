@@ -1,0 +1,27 @@
+#!/usr/bin/env xetal
+## Mlp in use: a member trained from a seed on a generated task, then
+## saved and loaded, every accuracy exactly as recorded. Run with
+## "just demo-lib Mlp example".
+"m:" u_se< "Mlp"
+"ta:" u_se< "Tasks"
+
+t := { w -> (1, 0.0) ta:x_or w }
+(X, y) := t ta:s_plit 1
+(Q, q) := t ta:s_plit 3
+
+m0 := 5 m:i_nit 2 8 8 2
+a0 := q m:a_ccuracy (m0 m:l_ogits Q)
+"the seed's start:"
+a0
+
+mt := (m0, 0.02, 100) m:t_rain (X, y)
+a1 := q m:a_ccuracy (mt m:l_ogits Q)
+"trained, 100 epochs:"
+a1
+
+_ := mt m:s_ave! "member.txt"
+ml := m:l_oad "member.txt"
+a2 := q m:a_ccuracy (ml m:l_ogits Q)
+"loaded, the same model:"
+a2
+mt m_atch ml

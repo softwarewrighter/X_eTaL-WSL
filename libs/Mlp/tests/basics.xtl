@@ -1,0 +1,88 @@
+#!/usr/bin/env xetal
+## Mlp: the basics. Run with "just run-lib Mlp basics".
+"m:" u_se< "Mlp"
+"ta:" u_se< "Tasks"
+"k:" u_se< "Check"
+
+### Making one
+
+"seeded sizes" k:t_est 2 20 20 2 k:i_s m:s_izes 7 m:i_nit 2 20 20 2
+"params, biases included" k:t_est 522 k:i_s m:p_arams 7 m:i_nit 2 20 20 2
+"layer shape" k:t_est 3 3 k:i_s s_hape 1 m:l_ayer 7 m:i_nit 2 3 2
+m := 7 m:i_nit 2 3 2
+"another seed, another model" k:t_est k:t_rue n_ot (1 m:l_ayer 7 m:i_nit 2 3 2) m_atch 1 m:l_ayer 8 m:i_nit 2 3 2
+
+### Forward, with every layer's input and the multiply-adds counted
+
+x := 6 2 r_eshape f_loat r_ange 12
+(ins, z, macs) := (7 m:i_nit 2 3 2) m:t_race x
+"forward shape" k:t_est (6 2) k:i_s s_hape z
+"layer inputs, x first" k:t_est 2 k:i_s t_ally ins
+"the first layer's input is x" k:t_est k:t_rue x m_atch d_isclose 1 s_elect ins
+m22 := 7 m:i_nit 2 20 20 2
+fwd := (2 * 20) + (20 * 20) + (20 * 2)
+want := 6 * fwd
+got := (6 2 r_eshape f_loat r_ange 12) m:t_race2 m22
+"macs, counted" k:t_est want k:i_s got
+
+### Flatten and back (exact: Sagas 2 to 4 work on the vector)
+
+v := m:f_latten m
+"flatten's length" k:t_est 17 k:i_s t_ally v
+t9 := 9 t_ake v
+l1 := r_avel (1 m:l_ayer m)
+"the first layer, flattened" k:t_est k:t_rue t9 m_atch l1
+sz := m:s_izes m
+"round trip, bit for bit" k:t_est k:t_rue m m_atch v m:u_nflatten sz
+
+### Loss and accuracy, per example
+
+"losses" k:t_est 0.6931471805599453 0.6931471805599453 k:i_s 2 1 m:l_osses 2 2 r_eshape 0.0 0.0 1.0 1.0
+"correct" k:t_est 1.0 0.0 k:i_s 2 1 m:c_orrect 2 2 r_eshape 0.0 1.0 0.0 1.0
+"accuracy" k:t_est 0.5 k:i_s 2 1 m:a_ccuracy 2 2 r_eshape 0.0 1.0 0.0 1.0
+b2 := 2 2 r_eshape 0.0 0.0 1.0 1.0
+zm := (17 r_eshape 0.0) m:u_nflatten 2 3 2
+l2 := (b2, 1 2) m:l_oss zm
+"mean loss" k:t_est 0.6931471805599453 k:i_s l2
+
+### The gradient, checked by finite differences
+
+b := 2 2 r_eshape 0.3 -0.7 -0.4 0.9
+lab := 1 2
+g := m m:g_radient (b, lab)
+"gradient's shape" k:t_est 3 3 k:i_s s_hape 1 m:l_ayer g
+gf := m:f_latten g
+e := 0.000001
+u:b_ump := { q i -> e * f_loat (s_hape q) r_eshape i = r_ange t_ally r_avel q }
+d := '{ i ->
+  vb := v - v u:b_ump i
+  va := v + v u:b_ump i
+  mb := vb m:u_nflatten sz
+  ma := va m:u_nflatten sz
+  lo := (b, lab) m:l_oss mb
+  hi := (b, lab) m:l_oss ma
+  (hi - lo) / 2.0 * e
+} e_ach r_ange 17
+"the analytic gradient matches" k:t_est k:t_rue 1e-6 > 'm_ax r_/ a_bs gf - d
+
+### Training: xor, solved from a seed
+
+t := { w -> (1, 0.0) ta:x_or w }
+(X, y) := t ta:s_plit 1
+(Q, q) := t ta:s_plit 3
+mm := 2 m:i_nit 2 8 8 2
+z0 := mm m:l_ogits Q
+a0 := q m:a_ccuracy z0
+mt := (mm, 0.02, 60) m:t_rain (X, y)
+z1 := mt m:l_ogits Q
+a1 := q m:a_ccuracy z1
+"the seed's start does not solve it" k:t_est k:t_rue 0.9 > a0
+"training solves it" k:t_est k:t_rue 0.95 < a1
+"the model is a value, m unchanged" k:t_est k:t_rue n_ot (mt m_atch mm)
+
+### Text, exact round trip
+
+tm := m:t_ext m
+"parse of text" k:t_est k:t_rue m m_atch m:p_arse tm
+tt := m:t_ext mt
+"after training too" k:t_est k:t_rue mt m_atch m:p_arse tt

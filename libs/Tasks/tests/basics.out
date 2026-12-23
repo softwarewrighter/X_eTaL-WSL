@@ -1,0 +1,29 @@
+ok: minstd
+ok: minstd at 1
+ok: by index, any order
+ok: uniform in (0, 1)
+ok: uniform mean
+ok: gauss mean
+ok: gauss variance
+ok: gauss bounded
+ok: sizes
+ok: split windows
+ok: splits disjoint
+ok: validation split is its window
+ok: shape
+ok: labels
+ok: label is the quadrant
+ok: a window is the same examples
+ok: its labels
+ok: same seed, same examples
+ok: another seed, another task
+ok: shape
+ok: labels
+ok: arms alternate
+ok: a window is the same examples
+ok: shape
+ok: labels
+ok: a window is the same examples
+ok: not the xor points
+ok: first labels
+ok: a window is the same examples

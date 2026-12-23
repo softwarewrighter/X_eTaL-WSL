@@ -1,0 +1,34 @@
+#!/usr/bin/env xetal
+## Tasks in use: two generated tasks and the linear baseline that
+## cannot solve them (a softmax regression, Learn's l_ogistic, trained
+## on the train split and scored on the test split -- the accuracy a
+## line reaches, about half). Run with "just demo-lib Tasks example".
+"ta:" u_se< "Tasks"
+"le:" u_se< "Learn"
+
+### xor: the quadrants
+tx := { w -> (1, 0.15) ta:x_or w }
+(X, y) := tx ta:s_plit 1
+(Q, q) := tx ta:s_plit 3
+Wx := (300, 0.5) le:l_ogistic (X, y)
+"linear on xor, test accuracy:"
+cx := f_loat (Wx le:p_redict Q) = q
+'+ r_/ cx / f_loat t_ally q
+
+### spiral: the two arms
+ts := { w -> (1, 2.0, 0.1) ta:s_piral w }
+(X, y) := ts ta:s_plit 1
+(Q, q) := ts ta:s_plit 3
+Ws := (300, 0.5) le:l_ogistic (X, y)
+"linear on spiral, test accuracy:"
+cs := f_loat (Ws le:p_redict Q) = q
+'+ r_/ cs / f_loat t_ally q
+
+### a related variant (Saga 3's families): the same spiral, more noise
+tv := { w -> (2, 2.0, 0.25) ta:s_piral w }
+(X, y) := tv ta:s_plit 1
+(Q, q) := tv ta:s_plit 3
+Wv := (300, 0.5) le:l_ogistic (X, y)
+"linear on its variant, test accuracy:"
+cv := f_loat (Wv le:p_redict Q) = q
+'+ r_/ cv / f_loat t_ally q

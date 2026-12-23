@@ -1,0 +1,10 @@
+l:l_ehmer : (Int, Int) -> Int
+l:u_niform : Int -> Int -> Float
+l:g_auss : Int -> Int -> Float
+l:s_izes : Num a => Unit -> a
+l:i_ndices : Int -> Int
+l:s_plit : (Num a, Any b) => ((a, a) -> b) -> Int -> b
+l:x_or : (Int, Float) -> (Int, Int) -> (Float, Int)
+l:s_piral : (Int, Float, Float) -> (Int, Int) -> (Float, Int)
+l:m_oons : (Int, Float) -> (Int, Int) -> (Float, Int)
+l:c_lusters : (Int, Int, Int, Int, Float) -> (Int, Int) -> (Float, Int)

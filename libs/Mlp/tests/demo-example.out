@@ -1,0 +1,7 @@
+the seed's start:
+0.525390625
+trained, 100 epochs:
+0.99609375
+loaded, the same model:
+0.99609375
+1

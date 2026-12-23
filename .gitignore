@@ -28,3 +28,4 @@
 *~
 .DS_Store
 *.tmp
+libs/*/demos/member.txt
