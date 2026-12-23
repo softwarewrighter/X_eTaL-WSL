@@ -39,8 +39,18 @@ of scope here; what this repository contributes to it is named under
 
 The repository runs on Linux only, on an **Arch Linux server with many
 fast cores, a lot of RAM and no GPU**; macOS is not a target (the
-user, 2026-12-22), and a saga closes on the gate green there. What
-that machine is good at, and so what this plan leans on:
+user, 2026-12-22), and a saga closes on the gate green there.
+
+Production use (the user, 2026-12-22) is on Arch systems with large
+system RAM, some with a GPU and some without. Weight-space work runs on
+the CPU and in RAM everywhere; where there is a GPU it serves only the
+little backpropagation that is still needed. So nothing here may
+require a GPU, the gate included, and a method is preferred for how
+little backpropagation it needs. A GPU path is not designed yet: it
+would be an optional native tier, under L4 (a measurement, then the
+user's yes).
+
+What the CPU machine is good at, and so what this plan leans on:
 
 - **Many independent processes.** Interpreted X_eTaL is single
   threaded, so a core is used by giving it its own program: one zoo

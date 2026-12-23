@@ -394,7 +394,9 @@ data, to understand, align, interpolate, merge and share them, and
 later to represent and generate them; on CPUs only, measuring what
 each costs against training. Runs on Linux only: an Arch
 Linux server with many cores, much RAM and no GPU; macOS is not a
-target.
+target. Production use is on Arch systems with large RAM, with and
+without GPUs: nothing may require a GPU; where there is one, it is for
+the minimal backpropagation still needed.
 
 Read before working:
 
