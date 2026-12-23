@@ -37,9 +37,9 @@ of scope here; what this repository contributes to it is named under
 
 ## The target machine
 
-The repository is developed on macOS and moves to an **Arch Linux
-server with many fast cores, a lot of RAM and no GPU**. Every program
-runs on both; the gate is green on both before a saga closes. What
+The repository runs on Linux only, on an **Arch Linux server with many
+fast cores, a lot of RAM and no GPU**; macOS is not a target (the
+user, 2026-12-22), and a saga closes on the gate green there. What
 that machine is good at, and so what this plan leans on:
 
 - **Many independent processes.** Interpreted X_eTaL is single
@@ -64,8 +64,7 @@ repository commits 33d3272..ded6e99, 2026-12-17. The records are
 `rec/bench/` (programs, logs, the summary; `just bench` reruns): the
 matrix product `'+ '* i_nner` runs at **280 to 350 ns a multiply-add**
 here (flat across shapes; 1024-square costs 141 MB), the MLP below at
-293. The macOS half is the first thing its next run measures against
-`rec/bench/beast48/` (bit equality, L12).
+293.
 
 | Job | Multiply-adds | One core (measured) | 48 threads (measured) |
 | --- | ------------- | ------------------- | ---------------------- |
@@ -95,7 +94,7 @@ about an hour offline, regenerable from its manifest.
 weight-space algorithm (statistics, permutation, alignment,
 interpolation, task arithmetic, merging, dictionaries) is an X_eTaL
 library or experiment, readable as the mathematics. Scripts are bash
-that runs on macOS (bash 3.2) and Arch (bash 5), plus awk; `just` is
+for Linux (bash 5, GNU tools), plus awk; `just` is
 the entry point. No Python in the gate or in any required path (as in
 X_eTaL-WSP's W1). Proposed, for the user to confirm: Python only for
 the optional Theta reference run (Saga 8), isolated under
@@ -126,8 +125,7 @@ A new primitive is asked for only with a program here that needs it
 and a measurement.
 
 **L3. Parallel by processes.** `scripts/par.sh` runs a list of
-deterministic jobs (`xargs -P`, `nproc` on Linux, `sysctl -n
-hw.ncpu` on macOS), each writing one result file named by its seed and
+deterministic jobs (`xargs -P`, `nproc`), each writing one result file named by its seed and
 parameters; a job is rerun only if its result is missing or its inputs
 changed. No threads, no scheduler, no cluster: one machine first; the
 same jobs run on several later by splitting the list.
@@ -196,8 +194,8 @@ detect overfitting to the model zoo").
 **L10. Count the cost** (research, "Benchmarking requirements").
 Every experiment records accuracy before and after, retention of what
 was not targeted, multiply-adds (counted by the program), wall time,
-CPU time and peak memory (`scripts/measure.sh`: GNU `time -v` on Arch,
-package `time`; `time -l` on macOS), storage in bytes, and energy
+CPU time and peak memory (`scripts/measure.sh`: GNU `time -v`,
+package `time`), storage in bytes, and energy
 where the machine exposes it (Intel RAPL under
 `/sys/class/powercap`, often root only; recorded as unavailable
 otherwise). A weight-space method is compared with training at equal
@@ -211,8 +209,8 @@ not ask), negative (tried, did not hold). A small-model result is
 never presented as a paper's.
 
 **L12. Deterministic, test first.** Programs take `--seed`; the same
-seed gives the same bytes on macOS and Linux (checked in Saga 1 step
-3; a difference in the last bits of a Float is recorded, not hidden).
+seed gives the same bytes run to run (checked in Saga 1 steps 3 and
+5; a difference in the last bits of a Float is recorded, not hidden).
 Red, Green, Refactor; reg-rs baselines committed, blessed only after
 reading the diff.
 
@@ -249,9 +247,9 @@ reproducibly, and the first question asked of it.
 
 | # | Step | Delivers |
 | - | ---- | -------- |
-| 1 | scaffold | CLAUDE.md rules and commands, pins (L5), scripts (adapted from X_eTaL-WSP, bash only), `par.sh`, `measure.sh`, justfile, gate, templates, README, CHANGES.md, docs/asks.md; green on macOS and on Arch |
+| 1 | scaffold | CLAUDE.md rules and commands, pins (L5), scripts (adapted from X_eTaL-WSP, bash only), `par.sh`, `measure.sh`, justfile, gate, templates, README, CHANGES.md, docs/asks.md; green on Arch |
 | 2 | papers | `docs/papers.md`: each paper read at source, what it claims, what we take, its equations, the gaps and our choices; the research's claims checked |
-| 3 | bench | X_eTaL's speed for this work on both machines: the matrix product, one MLP's training, `par.sh` scaling from 1 core to all, memory a process, macOS/Linux bit equality; the budget table above replaced by measurements; findings added to the asks for X_eTaL Saga 22 and X_eTaL-extensions Saga 20 |
+| 3 | bench | X_eTaL's speed for this work on the Arch machine: the matrix product, one MLP's training, `par.sh` scaling from 1 core to all, memory a process, run-to-run bit equality; the budget table above replaced by measurements; findings added to the asks for X_eTaL Saga 22 and X_eTaL-extensions Saga 20 |
 | 4 | mlp | `libs/Tasks` (generated tasks a linear model does not solve, splits by seed) and `libs/Mlp` (an MLP as a value, flatten and unflatten to one weight vector, forward with each layer's input, accuracy, loss, train with X_eTaL-ML's Optim, save and load exact) |
 | 5 | zoo | `libs/Zoo` and `zoo/`: the manifest (L8), a member from its line, the fixture zoo committed, a 2,000-member zoo generated offline on the Arch machine with `par.sh` and recorded |
 | 6 | inspect | `libs/Inspect` (per-layer statistics, weight distances, functional distance on a probe set); experiment 01: predict a member's test accuracy from its weight statistics, ridge on train-zoo, scored on test-zoo, against the mean and a hyperparameter-only baseline (after Unterthiner et al., 2020); the saga's report |

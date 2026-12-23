@@ -6,8 +6,8 @@ the `.xtl` files beside this README; the records are one directory a
 machine (`beast48/` here), each measurement a `<label>.tsv` (metrics),
 `.out` (the program's output), `.err`, `.time` (GNU time's report),
 and `summary.tsv` rebuilt from them. `mlp-100.out` holds every
-trained weight in full: the determinism record, to which the macOS
-run must be byte identical. Rerun everything with
+trained weight in full: the determinism record, to which a
+rerun must be byte identical. Rerun everything with
 `BENCH_FORCE=1 scripts/bench.sh`; a recorded measurement is skipped
 otherwise. On a new machine, one run of `just bench` writes its own
 directory; nothing of another machine's is touched.
@@ -106,8 +106,6 @@ steps 279-280, just past b43a5346, so nothing of it could be measured
 
 Run to run on this machine: identical bytes, verified by cmp for the
 full trained weights. `floats.out` prints the primitives (exp, log,
-powers, division, a fixed-order summation, pi) at full precision; the
-macOS run compares against `beast48/floats.out` and
-`beast48/mlp-100.out` line by line -- the first differing line names
-the primitive that diverges, if any does. That comparison is the
-macOS half of this step, the first thing its run does.
+powers, division, a fixed-order summation, pi) at full precision, for
+comparing another Linux machine line by line: the first differing line
+names the primitive that diverges, if any does.

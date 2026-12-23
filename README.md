@@ -78,8 +78,8 @@ repositories); on Arch Linux also the `time` package (GNU time, for
 X_eTaL-ML at the commit in `XETAL_ML_COMMIT`, the X_eTaL and
 X_eTaL-libraries commits it pins, and X_eTaL-extensions at the commit
 in `EXTENSIONS_COMMIT`, into `work/` (from the sibling checkouts next
-to this one when there are any, else from GitHub). The gate is green
-on Arch Linux; the macOS run is the next session's first item.
+to this one when there are any, else from GitHub). It runs on
+Linux only (Arch Linux is the machine it is tested on).
 
 ```bash
 just                      # list the recipes

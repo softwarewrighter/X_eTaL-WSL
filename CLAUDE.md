@@ -392,8 +392,9 @@ Weight-Space Learning (WSL) in X_eTaL (the eXperimental Extensible
 Typed Array Language): the weights of many trained networks treated as
 data, to understand, align, interpolate, merge and share them, and
 later to represent and generate them; on CPUs only, measuring what
-each costs against training. Developed on macOS; runs on an Arch Linux
-server with many cores, much RAM and no GPU.
+each costs against training. Runs on Linux only: an Arch
+Linux server with many cores, much RAM and no GPU; macOS is not a
+target.
 
 Read before working:
 
@@ -415,7 +416,7 @@ the research's second half (inference gateway, experience store).
 ## Rules
 
 1. **X_eTaL for the algorithms, bash for scripts** (L1). Scripts run
-   on macOS (bash 3.2) and Arch Linux (bash 5). No Python, Ruby or
+   on Linux (bash 5, GNU tools). No Python, Ruby or
    JavaScript in the gate or any required path; Python only in
    `reference/` for the optional Theta run, if the user confirms,
    always via `uv venv` / `uv pip install` / `.venv/bin/python`.
