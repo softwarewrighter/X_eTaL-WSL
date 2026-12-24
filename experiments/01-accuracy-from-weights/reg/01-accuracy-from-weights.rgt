@@ -1,0 +1,2 @@
+command = "../../../scripts/xtx run ../01-accuracy-from-weights.xtl"
+exit_code = 0

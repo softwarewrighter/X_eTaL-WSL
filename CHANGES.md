@@ -10,6 +10,10 @@ Categories: `feat` new capability, `fix` a bug or wrong behavior,
 `design` a decision recorded, `plan` saga planning and reordering,
 `chore` agentrail bookkeeping (step complete, saga archive).
 
+## 2026-12-24
+
+- 09:00 `exp` libs/Inspect and experiment 01 (Saga 1 step 6, its last). Inspect: the per-layer statistics of Unterthiner et al. and the L1 and L2 norms, distances between networks in weights (L2, cosine) and in function (disagreement, output distance on a probe set). Experiment 01 (conceptual): ridge on those statistics, fitted on train-zoo, chosen on validation-zoo, scored once on 300 unseen networks: R2 0.70 from the weights alone, against 0.00 from width and learning rate and 0.97 when told the task and its noise; reading costs 1.7 ms a network, running it 306 ms. Programs that use Linalg now run through xetal-x in the experiment scripts. docs/report.md begun; Saga 2's steps reviewed (it trains its own pairs); ask E3 has its first real case.
+
 ## 2026-12-23
 
 - 00:11 `exp` the large zoo, recorded (rec/zoo/large/; Saga 1 step 5): 2,000 members trained on beast48 in 2 h 39 min at 48 processes, then made again from the manifest alone in 2 h 39 min, every hash the same. The earlier estimate (1 h 46 min) was low: its sample let the wide members run on a half-idle machine. Mean test accuracy 0.830; the task and its noise decide most of it, width and learning rate little, which sets the baseline step 6 must beat. The plan's budget table, README status and ask X1 carry the measured numbers.

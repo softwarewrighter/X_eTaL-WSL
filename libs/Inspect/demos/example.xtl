@@ -1,0 +1,20 @@
+#!/usr/bin/env xetal
+## Inspect in use: two trained networks of the fixture zoo, their
+## statistics and how far apart they are in weights and in function.
+## Run with "just demo-lib Inspect example".
+"i:" u_se< "Inspect"
+"m:" u_se< "Mlp"
+
+### Two networks trained on the xor task, with different noise and seeds
+a := m:l_oad "../../../zoo/fixture/1/member.txt"
+b := m:l_oad "../../../zoo/fixture/4/member.txt"
+f := i:f_eatures a
+"network 1, layer 1's bias: its range"
+(16 s_elect f) - 12 s_elect f
+"apart in weights: L2 distance, cosine"
+(a i:d_istance b) c_at a i:c_osine b
+
+### The same two, on a grid of inputs
+X := 21 i:g_rid 1.0
+"apart in function: points classified differently, output distance"
+(X i:d_isagree (a, b)) c_at X i:o_utput (a, b)

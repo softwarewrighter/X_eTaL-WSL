@@ -1,0 +1,137 @@
+## Inspect: what a network's weights show: statistics of each layer,
+## distances between networks, in weights and in function
+## Import it with an alias of your choice: "i:" u_se< "Inspect".
+## The reference is libs/Inspect/docs/README.md.
+## Names with l: are exported; the others are private to this file.
+##
+## A network is an Mlp model: a vector of boxed layers, each with its
+## bias as the last row. The statistics are those of Unterthiner et
+## al. (docs/papers.md; arXiv 2002.11448, Sec. 4.2): of each layer's
+## weights and of its bias, the mean, the variance and the 0, 25, 50,
+## 75 and 100 percent quantiles, and beside them the L1 and L2 norms.
+## None of them sees the order of the hidden units.
+
+"m:" u_se< "Mlp"
+"nn:" u_se< "NN"
+"s:" u_se< "Stats"
+"sx:" u_se< "Statistics"
+
+### Statistics
+
+## `i:s_tats v`: seven numbers of an array's items: the mean, the
+## variance (of the population), the minimum, the lower quartile, the
+## median, the upper quartile, the maximum.
+## >> "i:" u_se< "Inspect"
+## >> i:s_tats 4.0 1.0 3.0 2.0
+## 2.5 1.25 1.0 1.75 2.5 3.25 4.0
+l:s_tats := { v ->
+  r := r_avel v
+  (s:m_ean r) c_at (s:v_ariance r) c_at sx:s_ummary r
+}
+
+## `i:n_orms v`: the L1 and L2 norms of an array's items.
+## >> "i:" u_se< "Inspect"
+## >> i:n_orms 3.0 -4.0
+## 7.0 5.0
+l:n_orms := { v ->
+  r := r_avel v
+  ('+ r_/ a_bs r) c_at s_qrt '+ r_/ r * r
+}
+
+## `i:f_eatures m`: the network as 18 numbers a layer: s_tats and
+## n_orms of the weights, then of the bias.
+## >> "i:" u_se< "Inspect"
+## >> "m:" u_se< "Mlp"
+## >> s_hape i:f_eatures 1 m:i_nit 2 4 4 2
+## 54
+l:f_eatures := { m ->
+  e_nlist '{ b ->
+    wb := d_isclose b
+    w := -1 d_rop wb
+    a := -1 t_ake wb
+    (l:s_tats w) c_at (l:n_orms w) c_at (l:s_tats a) c_at l:n_orms a
+  } m_ap m
+}
+
+## `i:n_ames n`: the names of f_eatures for a network of n layers,
+## boxed: "w1.mean" is layer 1's weights, "b1.mean" its bias.
+## >> "i:" u_se< "Inspect"
+## >> d_isclose 12 s_elect i:n_ames 1
+## b1.min
+l:n_ames := { n ->
+  what := (e_nclose "mean") c_at (e_nclose "var") c_at (e_nclose "min") c_at (e_nclose "q25") c_at (e_nclose "median") c_at (e_nclose "q75") c_at (e_nclose "max") c_at (e_nclose "l1") c_at e_nclose "l2"
+  '{ k ->
+    j := k - 1
+    layer := 1 + j d_iv 18
+    part := ((j m_od 18) d_iv 9) = 0
+    stat := 1 + j m_od 9
+    e_nclose ((1 + 1 - part) s_elect "wb") c_at (f_ormat layer) c_at "." c_at d_isclose stat s_elect what
+  } e_ach r_ange 18 * n
+}
+
+### Distances in weights
+
+## `a i:d_istance b`: the L2 distance between two networks of the same
+## widths, as flat vectors. Two networks that differ only in the order
+## of their hidden units are apart here.
+## >> "i:" u_se< "Inspect"
+## >> "m:" u_se< "Mlp"
+## >> (1 m:i_nit 2 3 2) i:d_istance 1 m:i_nit 2 3 2
+## 0.0
+l:d_istance := { a b ->
+  d := (m:f_latten a) - m:f_latten b
+  s_qrt '+ r_/ d * d
+}
+
+## `a i:c_osine b`: the cosine of the angle between two networks of the
+## same widths, as flat vectors.
+## >> "i:" u_se< "Inspect"
+## >> "m:" u_se< "Mlp"
+## >> 1e-12 > a_bs 1.0 - (1 m:i_nit 2 3 2) i:c_osine 1 m:i_nit 2 3 2
+## 1
+l:c_osine := { a b ->
+  p := m:f_latten a
+  q := m:f_latten b
+  ('+ r_/ p * q) / (s_qrt '+ r_/ p * p) * s_qrt '+ r_/ q * q
+}
+
+### Distances in function
+
+## `n i:g_rid r`: a probe set for networks of two inputs: the n by n
+## grid of points over [-r, r] squared, one a row.
+## >> "i:" u_se< "Inspect"
+## >> 2 i:g_rid 1.0
+## -1.0 -1.0
+## -1.0  1.0
+##  1.0 -1.0
+##  1.0  1.0
+l:g_rid := { n r ->
+  k := (r_ange n * n) - 1
+  p_os := { j -> (r * (2.0 * f_loat j) / f_loat n - 1) - r }
+  o_\ (2 c_at n * n) r_eshape (p_os k d_iv n) c_at p_os k m_od n
+}
+
+## `X i:d_isagree (a, b)`: the fraction of the probe set X on which two
+## networks predict different classes.
+## >> "i:" u_se< "Inspect"
+## >> "m:" u_se< "Mlp"
+## >> a := 1 m:i_nit 2 3 2
+## >> (5 i:g_rid 1.0) i:d_isagree (a, a)
+## 0.0
+l:d_isagree := { X (a, b) ->
+  p := nn:a_rgmax a m:l_ogits X
+  q := nn:a_rgmax b m:l_ogits X
+  s:m_ean n_ot p = q
+}
+
+## `X i:o_utput (a, b)`: the mean, over the probe set X, of the L2
+## distance between two networks' class probabilities (0 to sqrt 2).
+## >> "i:" u_se< "Inspect"
+## >> "m:" u_se< "Mlp"
+## >> a := 1 m:i_nit 2 3 2
+## >> (5 i:g_rid 1.0) i:o_utput (a, a)
+## 0.0
+l:o_utput := { X (a, b) ->
+  d := (nn:s_oftmax a m:l_ogits X) - nn:s_oftmax b m:l_ogits X
+  s:m_ean s_qrt '+ r_/_2 d * d
+}

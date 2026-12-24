@@ -54,14 +54,17 @@ How this fits with the repositories it builds on:
 
 ## Status
 
-**Saga 1 (foundations) under way: the networks, the tasks and a
-recorded zoo of 2,000 trained members are built
-([`rec/zoo/`](rec/zoo/README.md)); reading their weights is next.** The plan is
+**Saga 1 (foundations) is done; Saga 2 (alignment) is next.** A zoo of
+2,000 small networks was trained and remade exactly
+([`rec/zoo/`](rec/zoo/README.md)), and from the statistics of an unseen
+network's weights alone its accuracy is predicted with R2 0.70
+([experiment 01](experiments/01-accuracy-from-weights/README.md)).
+Results are in [`docs/report.md`](docs/report.md). The plan is
 [`docs/plan.md`](docs/plan.md).
 
 | Part | What | State |
 | ---- | ---- | ----- |
-| foundations | toolchain, parallel jobs, measurement, model zoo, weight statistics | under way |
+| foundations | toolchain, parallel jobs, measurement, model zoo, weight statistics | done |
 | alignment | symmetry, matching, interpolation | planned |
 | merging | task arithmetic, soups, TIES | planned |
 | sharing | shared bases over specialists' deltas | planned |

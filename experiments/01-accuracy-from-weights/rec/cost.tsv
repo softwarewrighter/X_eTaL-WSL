@@ -1,0 +1,5 @@
+mode	members	multiply_adds	wall_s	cpu_s	peak_rss_bytes
+load	48	0	0.310	0.300	46379008
+stats	48	0	0.390	0.390	47280128
+data	48	0	7.650	7.620	46014464
+run	48	25165824	22.360	22.270	48709632

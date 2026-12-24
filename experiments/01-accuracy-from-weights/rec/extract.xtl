@@ -1,0 +1,25 @@
+#!/usr/bin/env xetal
+## The weight statistics of members LO to HI of a zoo made in
+## work/zoo/: one tab-separated line a member, its id and then
+## Inspect's features, each rounded to six decimals. With HI 0, the
+## header line instead: id, then the features' names (i:n_ames). Run
+## by extract.sh from the repository root:
+##   scripts/xt run extract.xtl ZOO LO HI OUT
+"i:" u_se< "Inspect"
+"m:" u_se< "Mlp"
+zoo := d_isclose 1 s_elect []ARGS
+lo := f_loor f_irst n_umbers d_isclose 2 s_elect []ARGS
+hi := f_loor f_irst n_umbers d_isclose 3 s_elect []ARGS
+out := d_isclose 4 s_elect []ARGS
+tab := []U_CHAR 9
+nl := []U_CHAR 10
+u:r_ow := { id ->
+  f := i:f_eatures m:l_oad "work/zoo/" c_at zoo c_at "/" c_at (f_ormat id) c_at "/member.txt"
+  r := (f_loat f_loor 0.5 + f * 1000000.0) / 1000000.0
+  (f_ormat id) c_at (e_nlist '{ x -> tab c_at f_ormat x } m_ap r) c_at nl
+}
+u:l_ines := { h ->
+  h = 0 ? "id" c_at (e_nlist '{ b -> tab c_at d_isclose b } m_ap i:n_ames 3) c_at nl
+  e_nlist 'u:r_ow m_ap (lo - 1) + r_ange 1 + h - lo
+}
+(u:l_ines hi) []N_PUT out

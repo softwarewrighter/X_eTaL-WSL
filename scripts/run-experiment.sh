@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Run an experiment's programs (all, or the one named) as its tests do:
-# from its reg/ directory (so relative paths match), through scripts/xt (--seed 1). --echo shows each
+# from its reg/ directory (so relative paths match), through
+# scripts/xt, or scripts/xtx if it uses Linalg (--seed 1). --echo shows each
 # statement before its output.
 #   scripts/run-experiment.sh [--echo] NN|slug [program]
 set -euo pipefail
@@ -11,5 +12,5 @@ d="$root/$("$root/scripts/experiments.sh" find "${1:?usage: run-experiment.sh [-
 if [ -n "${2:-}" ]; then progs=("${2%.xtl}.xtl"); else progs=(); for p in "$d"/*.xtl; do progs+=("$(basename "$p")"); done; fi
 for p in "${progs[@]}"; do
   [ ${#progs[@]} -gt 1 ] && echo "== $(basename "$d")/$p"
-  mkdir -p "$d/reg"; (cd "$d/reg" && "$root/scripts/xt" run ${echo[@]+"${echo[@]}"} "../$p")
+  r="$(runner "$d/$p")"; mkdir -p "$d/reg"; (cd "$d/reg" && "$root/scripts/$r" run ${echo[@]+"${echo[@]}"} "../$p")
 done

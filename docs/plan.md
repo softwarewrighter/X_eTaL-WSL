@@ -253,7 +253,7 @@ Each step: a failing test first, the gate, docs, a commit with
 it starts, from what the last one found; only Saga 1 is entered in
 agentrail now.
 
-### Saga 1 -- foundations  [ACTIVE]
+### Saga 1 -- foundations  [DONE]
 
 A small zoo of trained networks, generated in parallel and
 reproducibly, and the first question asked of it.
@@ -271,14 +271,21 @@ Done when the 2,000-member zoo regenerates from its manifest on the
 Arch machine, its record is committed, and experiment 01 says, on
 unseen networks, how much of accuracy the weights alone reveal.
 
+What it found is in `docs/report.md`: R2 0.70 from the weights alone
+(experiment 01).
+
 ### Saga 2 -- symmetry and alignment
+
+Steps as reviewed at the end of Saga 1. Changed: step 3 trains its own
+pairs, since no two members of the large zoo share a task seed;
+step 4's canonical form also fixes the rescaling.
 
 | # | Step | Delivers |
 | - | ---- | -------- |
 | 1 | permute | `libs/Align`: permuting hidden units, and ReLU's positive rescaling, leave the function unchanged (property tests) |
 | 2 | match | weight matching and activation matching (Git Re-Basin), a linear assignment solver (Hungarian) in X_eTaL, checked against brute force on small widths |
-| 3 | interpolate | experiment 02: loss and accuracy along the line between two members, raw and aligned; the barrier against width and training length (linear mode connectivity, Entezari et al.) |
-| 4 | canonical | a cheap canonical form (units sorted by a norm) against matching: how much of the barrier each removes, and what it costs |
+| 3 | interpolate | a zoo of pairs (one task, two init seeds; noise 0.0 and 0.1, widths 8 to 32, several training lengths), then experiment 02: loss and accuracy along the line between the two, raw and aligned; the barrier against width and training length (linear mode connectivity, Entezari et al.) |
+| 4 | canonical | a cheap canonical form (units rescaled to one norm, then sorted) against matching: how much of the barrier each removes, and what it costs |
 | 5 | report | what alignment buys, per width |
 
 ### Saga 3 -- arithmetic and merging

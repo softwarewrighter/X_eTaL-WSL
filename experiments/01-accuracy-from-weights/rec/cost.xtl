@@ -1,0 +1,26 @@
+#!/usr/bin/env xetal
+## What reading a member's weights costs beside running it: the first
+## 48 members of the large zoo (12 of each width), one after another,
+## doing only MODE's work. Run by cost.sh:
+##   scripts/xt run cost.xtl MODE
+## load: read the weights. stats: and Inspect's features. data: read
+## the weights and make the member's 1,024 test examples. run: and
+## classify them. Prints the multiply-adds that "run" counts.
+"i:" u_se< "Inspect"
+"m:" u_se< "Mlp"
+"z:" u_se< "Zoo"
+"ta:" u_se< "Tasks"
+mode := d_isclose 1 s_elect []ARGS
+text := []N_GET "rec/zoo/large/manifest.tsv"
+members := 48 t_ake (text != []U_CHAR 10) p_artition text
+u:d_o := { b ->
+  (id, family, tseed, noise, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _) := z:p_arse d_isclose b
+  m := m:l_oad "work/zoo/large/" c_at (f_ormat id) c_at "/member.txt"
+  mode m_atch "load" ? 0
+  mode m_atch "stats" ? 0 * t_ally i:f_eatures m
+  (X, y) := (z:t_ask (family, tseed, noise)) ta:s_plit 3
+  mode m_atch "data" ? 0 * t_ally X
+  acc := y m:a_ccuracy m m:l_ogits X
+  (X m:t_race2 m) + 0 * acc > 2.0
+}
+'+ r_/ e_nlist 'u:d_o m_ap members

@@ -1,0 +1,175 @@
+#!/usr/bin/env xetal
+## 01 Accuracy from weights: how much of a network's test accuracy its
+## weight statistics alone reveal (after Unterthiner et al., 2020).
+## Run with "just run-exp 01". Reads rec/features.tsv (Inspect's
+## statistics of the 2,000 members of the large zoo, by rec/extract.sh)
+## and the zoo's manifest. Everything is fitted on train-zoo and chosen
+## on validation-zoo; test-zoo is scored once, at the end.
+
+"la:" u_se< "Linalg"
+"s:" u_se< "Stats"
+"sx:" u_se< "Statistics"
+"k:" u_se< "Check"
+
+"Experiment 01: Accuracy from weights"
+
+### The zoo: each member's configuration, split and test accuracy
+
+nl := []U_CHAR 10
+tab := []U_CHAR 9
+N := 2000
+u:c_ells := { l -> (l != tab) p_artition l }
+u:l_ines := { t -> (t != nl) p_artition t }
+
+# id, family (1 xor, 2 spiral, 3 moons), noise, width, learning rate,
+# zoo split, test accuracy
+u:m_ember := { b ->
+  c := u:c_ells d_isclose b
+  n_um := { j -> f_irst n_umbers d_isclose j s_elect c }
+  fam := d_isclose 2 s_elect c
+  f := 1.0 + (f_loat fam m_atch "spiral") + 2.0 * f_loat fam m_atch "moons"
+  (n_um 1) c_at f c_at (n_um 4) c_at (2 s_elect n_umbers d_isclose 5 s_elect c) c_at (n_um 9) c_at (n_um 12) c_at n_um 15
+}
+M := (N c_at 7) r_eshape e_nlist 'u:m_ember m_ap u:l_ines []N_GET "../../../rec/zoo/large/manifest.tsv"
+table := u:l_ines []N_GET "../rec/features.tsv"
+names := 1 d_rop u:c_ells d_isclose f_irst table
+F := (N c_at 55) r_eshape e_nlist '{ b -> n_umbers d_isclose b } m_ap 1 d_rop table
+u:c_ol := { j -> r_avel j s_elect_2 M }
+"the two tables list the same members" k:t_est k:t_rue '& r_/ (u:c_ol 1) = r_avel 1 s_elect_2 F
+split := u:c_ol 6
+acc := u:c_ol 7
+tr := w_here split = 1.0
+va := w_here split = 2.0
+"members in train-zoo and validation-zoo, mean and standard deviation of their accuracy:"
+(t_ally tr) c_at t_ally va
+(s:m_ean tr s_elect acc) c_at s:s_d tr s_elect acc
+
+### Ridge regression, in closed form
+
+# R2 against the best constant for the members scored.
+u:r_2 := { y p ->
+  e := y - p
+  d := y - s:m_ean y
+  1.0 - ('+ r_/ e * e) / '+ r_/ d * d
+}
+# Each column to mean 0 and standard deviation 1 over train-zoo (a
+# column that does not vary there becomes 0).
+u:s_tandard := { X ->
+  T := tr s_elect X
+  n := f_loat t_ally tr
+  mu := ('+ r_/_1 T) / n
+  D := T - (s_hape T) r_eshape mu
+  sd := s_qrt ('+ r_/_1 D * D) / n
+  flat := sd < 1e-12
+  (X - (s_hape X) r_eshape mu) / (s_hape X) r_eshape sd + f_loat flat
+}
+lambdas := 0.00001 0.0001 0.001 0.01 0.1 1.0
+y0 := s:m_ean tr s_elect acc
+# Z: a standardized table. For each lambda, w solving
+# (Z'Z / n + lambda I) w = Z'(y - mean y) / n over train-zoo; the
+# lambda with the best R2 on validation-zoo gives (validation R2,
+# lambda, prediction for every member, the residual of the equations).
+u:r_idge := { Z ->
+  T := tr s_elect Z
+  n := f_loat t_ally tr
+  d := f_irst -1 t_ake s_hape Z
+  A := ((o_\ T) '+ '* i_nner T) / n
+  b := ((o_\ T) '+ '* i_nner (tr s_elect acc) - y0) / n
+  I := f_loat (r_ange d) '= t_able r_ange d
+  V := va s_elect Z
+  yv := va s_elect acc
+  tries := '{ l ->
+    w := (A + l * I) la:s_olve b
+    yv u:r_2 y0 + V '+ '* i_nner w
+  } e_ach lambdas
+  best := f_irst w_here tries = 'm_ax r_/ tries
+  l := best s_elect lambdas
+  w := (A + l * I) la:s_olve b
+  res := 'm_ax r_/ a_bs b - (A + l * I) '+ '* i_nner w
+  (best s_elect tries, l, y0 + Z '+ '* i_nner w, res)
+}
+u:f_ix := { v -> (f_loat f_loor 0.5 + 10000.0 * v) / 10000.0 }
+
+### The tables: configurations and weight statistics
+
+# One 0/1 column for each value v takes.
+u:o_ne := { v -> f_loat v '= t_able u_nique v }
+family := u:c_ol 2
+noise := u:c_ol 3
+settings := (u:o_ne u:c_ol 4) c_at_2 u:o_ne u:c_ol 5
+config := settings c_at_2 (u:o_ne family) c_at_2 u:o_ne noise
+cells := config c_at_2 u:o_ne (10.0 * family) + noise
+W := u:s_tandard 1 d_rop_2 F
+stat := 1 + ((r_ange 54) - 1) m_od 9
+part := 1 + ((r_ange 54) - 1) d_iv 9
+moments := (w_here stat <= 7) s_elect_2 W
+squares := W c_at_2 u:s_tandard W * W
+
+### Chosen on validation-zoo: R2 and lambda
+
+u:s_how := { name (r, l, _, _) -> name c_at ": " c_at (f_ormat u:f_ix r) c_at "  (lambda " c_at (f_ormat l) c_at ")" }
+"R2 on validation-zoo"
+rs := u:r_idge u:s_tandard settings
+"width and learning rate" u:s_how rs
+rc := u:r_idge u:s_tandard config
+"  and task and noise" u:s_how rc
+rk := u:r_idge u:s_tandard cells
+"  and task by noise" u:s_how rk
+wm := u:r_idge moments
+"weights: the paper's 7 statistics" u:s_how wm
+wa := u:r_idge W
+"weights: and the norms" u:s_how wa
+wq := u:r_idge squares
+"weights: and every statistic squared" u:s_how wq
+wk := u:r_idge squares c_at_2 u:s_tandard cells
+"weights (squared) and configuration" u:s_how wk
+
+### What matters: one part, or one statistic, alone
+
+# The columns of squares for a choice of statistics: each and its square.
+u:w_ith := { mask -> (w_here mask) c_at 54 + w_here mask }
+"one part alone (weights, bias of layers 1 to 3)"
+'{ p -> (r, _, _, _) := u:r_idge (u:w_ith part = p) s_elect_2 squares; u:f_ix r } e_ach r_ange 6
+"one statistic alone (mean var min q25 median q75 max l1 l2, of every part)"
+'{ q -> (r, _, _, _) := u:r_idge (u:w_ith stat = q) s_elect_2 squares; u:f_ix r } e_ach r_ange 9
+(_, _, _, res) := wk
+"the largest system is solved" k:t_est k:t_rue res < 1e-8
+
+### The unseen networks: test-zoo, scored once
+
+te := w_here split = 3.0
+yt := te s_elect acc
+"test-zoo: members, mean and standard deviation of their accuracy"
+t_ally te
+(s:m_ean yt) c_at s:s_d yt
+# Each accuracy is measured on 1,024 examples, so it varies by
+# p (1 - p) / 1024 by chance alone: no predictor can be expected to
+# pass this R2.
+"the R2 that sampling noise allows"
+u:f_ix 1.0 - (s:m_ean yt * (1.0 - yt) / 1024.0) / s:v_ariance yt
+# Kendall's tau-b: how well a prediction ranks the members.
+u:t_au := { a b ->
+  p := (a '> t_able a) - a '< t_able a
+  q := (b '> t_able b) - b '< t_able b
+  (f_loat '+ r_/ r_avel p * q) / s_qrt f_loat ('+ r_/ r_avel p * p) * '+ r_/ r_avel q * q
+}
+u:s_core := { name (_, _, p, _) ->
+  t := te s_elect p
+  e := yt - t
+  name c_at ": " c_at (f_ormat u:f_ix yt u:r_2 t) c_at ", " c_at (f_ormat u:f_ix s:m_ean a_bs e) c_at ", " c_at f_ormat u:f_ix yt u:t_au t
+}
+"R2, mean absolute error, Kendall's tau"
+"the mean of train-zoo: " c_at (f_ormat u:f_ix yt u:r_2 (s_hape yt) r_eshape y0) c_at ", " c_at f_ormat u:f_ix s:m_ean a_bs yt - y0
+"width and learning rate" u:s_core rs
+"  and task and noise" u:s_core rc
+"  and task by noise" u:s_core rk
+"weights: the paper's 7 statistics" u:s_core wm
+"weights: and the norms" u:s_core wa
+"weights: and every statistic squared" u:s_core wq
+"weights (squared) and configuration" u:s_core wk
+"R2 of the weights (squared) within one task: xor, spiral, moons"
+(_, _, pq, _) := wq
+'{ f ->
+  g := w_here (split = 3.0) & family = f
+  u:f_ix (g s_elect acc) u:r_2 g s_elect pq
+} e_ach 1.0 2.0 3.0

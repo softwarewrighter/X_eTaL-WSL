@@ -1,0 +1,9 @@
+l:s_tats : Num a => a -> Float
+l:n_orms : Float -> Float
+l:f_eatures : Box Float -> Float
+l:n_ames : Int -> Box Char
+l:d_istance : Box Float -> Box Float -> Float
+l:c_osine : Box Float -> Box Float -> Float
+l:g_rid : Int -> Float -> Float
+l:d_isagree : Float -> (Box Float, Box Float) -> Float
+l:o_utput : Float -> (Box Float, Box Float) -> Float

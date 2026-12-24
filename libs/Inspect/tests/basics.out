@@ -1,0 +1,21 @@
+ok: mean, variance, quantiles
+ok: L1 and L2 norms
+ok: 18 a layer
+ok: one name a feature
+ok: layer 1's weights come first, bias row left out
+ok: layer 1's bias
+ok: layer 2's bias range
+ok: the names agree with the places
+ok: a network is at 0 from itself
+ok: L2, by hand
+ok: symmetric
+ok: cosine with itself
+ok: cosine of the negated
+ok: the grid
+ok: the grid's corners
+ok: no disagreement with itself
+ok: no output distance from itself
+ok: a permuted network is elsewhere in weights
+ok: but nowhere else in function
+ok: nor in its statistics
+ok: swapped outputs always disagree

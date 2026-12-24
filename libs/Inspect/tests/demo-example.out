@@ -1,0 +1,6 @@
+network 1, layer 1's bias: its range
+0.4633348122488391
+apart in weights: L2 distance, cosine
+9.464579077883394 0.0634302790391521
+apart in function: points classified differently, output distance
+0.07936507936507936 0.18813972652461838

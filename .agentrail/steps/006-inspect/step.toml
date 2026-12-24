@@ -1,6 +1,6 @@
 number = 6
 slug = "inspect"
-status = "pending"
+status = "in-progress"
 description = "Saga 1 step 6: inspect, the saga's close (docs/plan.md, L9, L10, L11; docs/pa..."
 role = "production"
 context_files = []

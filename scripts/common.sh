@@ -15,3 +15,7 @@ relpath() {
   done
   if [ "$t" = "$b" ]; then up="${up%/}"; echo "${up:-.}"; else echo "${up}${t#"$b"/}"; fi
 }
+
+# runner PROGRAM: the script that runs an experiment's program: xtx
+# (xetal-x) when it uses the linalg extension, else xt.
+runner() { if grep -q 'u_se< "Linalg"' "$1"; then echo xtx; else echo xt; fi; }
